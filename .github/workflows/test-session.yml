@@ -1,0 +1,47 @@
+name: Test Jean OS session
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Vivaldi and yt-dlp
+        run: |
+          mkdir -p config/includes.chroot/opt/jean-os/packages config/includes.chroot/usr/local/bin
+          curl -fL --retry 3 https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
+            -o config/includes.chroot/opt/jean-os/packages/vivaldi-stable_amd64.deb
+          curl -fL --retry 3 https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
+            -o config/includes.chroot/usr/local/bin/yt-dlp
+          chmod +x config/includes.chroot/usr/local/bin/yt-dlp
+      - name: Build root filesystem and run the session on a virtual screen
+        run: |
+          chmod +x auto/config config/hooks/live/*.hook.chroot
+          docker run --rm --privileged -v "$PWD":/build -w /build debian:trixie bash -euxc '
+            apt-get update
+            apt-get install -y --no-install-recommends live-build debootstrap ca-certificates \
+              xvfb x11-apps imagemagick
+            lb config
+            lb bootstrap
+            lb chroot
+            C=/build/chroot
+            Xvfb :99 -screen 0 1366x768x24 -nolisten tcp &
+            sleep 3
+            for d in proc sys dev dev/pts tmp/.X11-unix; do mkdir -p $C/$d; mount --bind /$d $C/$d; done
+            chroot $C useradd -m -s /bin/bash jean || true
+            echo "== home"; ls -la $C/home/jean $C/home/jean/.config || true
+            echo "== bins"; ls -la $C/usr/local/bin; chroot $C sh -c "command -v vivaldi-stable openbox xdotool zenity xsetroot setxkbmap"
+            chroot $C su - jean -c "DISPLAY=:99 /usr/local/bin/jean-os-session" >/build/session.log 2>&1 &
+            sleep 45
+            echo "== windows"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
+            echo "== processes"; ps -eo pid,user,args | grep -Ei "openbox|vivaldi|jean-os" | grep -v grep | cut -c1-200 || true
+            echo "== session log"; tail -n 80 /build/session.log || true
+            xwd -root -display :99 | convert xwd:- -resize 900x -quality 60 jpg:/build/screen.jpg
+            echo "== screenshot base64"; base64 -w0 /build/screen.jpg; echo; echo "== end"
+          '
