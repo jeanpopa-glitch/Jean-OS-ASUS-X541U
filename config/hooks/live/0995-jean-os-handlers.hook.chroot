@@ -2,3 +2,5 @@
 set -e
 update-desktop-database /usr/share/applications 2>/dev/null || true
 chmod 755 /usr/local/bin/* 2>/dev/null || true
+# No keyring password prompt in the kiosk: Vivaldi uses --password-store=basic.
+apt-get purge -y gnome-keyring 2>/dev/null || true
