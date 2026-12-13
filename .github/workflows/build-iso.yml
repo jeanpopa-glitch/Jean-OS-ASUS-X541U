@@ -1,0 +1,39 @@
+name: Build Jean OS ASUS X541U ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso curl ca-certificates
+      - name: Download Vivaldi Stable
+        run: |
+          mkdir -p config/packages.chroot
+          curl --fail --location --retry 3 \
+            https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
+            --output config/packages.chroot/vivaldi-stable_amd64.deb
+      - name: Configure and build
+        run: |
+          sudo lb clean --purge || true
+          sudo lb config
+          sudo lb build
+      - name: Check ISO
+        run: test -s live-image-amd64.hybrid.iso
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: jean-os-asus-x541u-iso
+          path: live-image-amd64.hybrid.iso
+          if-no-files-found: error
+          retention-days: 14
