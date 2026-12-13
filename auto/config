@@ -1,14 +1,16 @@
 #!/bin/sh
 set -e
-lb config \
+lb config noauto \
   --mode debian \
   --distribution trixie \
   --architectures amd64 \
   --binary-images iso-hybrid \
-  --debian-installer false \
+  --debian-installer none \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
   --linux-packages none \
   --initsystem systemd \
-  --bootappend-live "boot=live components persistence username=jean hostname=jean-os locales=ro_RO.UTF-8 keyboard-layouts=ro"
-chmod +x config/hooks/live/0999-install-vivaldi.hook.chroot
+  --iso-volume "JEAN_OS" \
+  --iso-application "Jean OS ASUS X541U" \
+  --bootappend-live "boot=live components persistence username=jean hostname=jean-os locales=ro_RO.UTF-8 keyboard-layouts=ro" \
+  "${@}"

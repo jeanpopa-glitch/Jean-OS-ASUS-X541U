@@ -11,29 +11,54 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Install build tools
+
+      - name: Free disk space
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso curl ca-certificates
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - name: Download Vivaldi package for the Live image
         run: |
           mkdir -p config/includes.chroot/opt/jean-os/packages
           curl --fail --location --retry 3 \
             https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
             --output config/includes.chroot/opt/jean-os/packages/vivaldi-stable_amd64.deb
-      - name: Configure and build
+
+      # Ubuntu's live-build is an old fork that looks for isolinux files in the
+      # wrong place for Debian trixie, so build with Debian's own live-build.
+      - name: Build ISO in Debian trixie container
         run: |
-          sudo lb clean --purge || true
-          sudo sh auto/config
-          sudo lb build
+          chmod +x auto/config config/hooks/live/*.hook.chroot
+          docker run --rm --privileged \
+            -v "$PWD":/build -w /build debian:trixie \
+            bash -euxc '
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                live-build debootstrap squashfs-tools xorriso \
+                isolinux syslinux-common syslinux-utils \
+                grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed \
+                mtools dosfstools ca-certificates cpio
+              lb clean --purge || true
+              lb config
+              lb build
+            '
+          sudo chown -R "$(id -u):$(id -g)" .
+
       - name: Check ISO
-        run: test -s live-image-amd64.hybrid.iso
+        run: |
+          ls -lh *.iso
+          test -s live-image-amd64.hybrid.iso
+          sha256sum live-image-amd64.hybrid.iso > live-image-amd64.hybrid.iso.sha256
+
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: jean-os-asus-x541u-iso
-          path: live-image-amd64.hybrid.iso
+          path: |
+            live-image-amd64.hybrid.iso
+            live-image-amd64.hybrid.iso.sha256
           if-no-files-found: error
           retention-days: 14

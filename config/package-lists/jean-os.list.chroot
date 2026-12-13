@@ -33,6 +33,9 @@ ca-certificates
 curl
 wget
 sudo
+locales
+keyboard-configuration
+console-setup
 polkitd
 pkexec
 lxqt-policykit
@@ -42,3 +45,6 @@ firmware-linux-nonfree
 firmware-iwlwifi
 firmware-realtek
 firmware-misc-nonfree
+firmware-atheros
+firmware-sof-signed
+intel-microcode
