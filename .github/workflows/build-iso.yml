@@ -17,12 +17,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap squashfs-tools xorriso curl ca-certificates
-      - name: Download Vivaldi Stable
+      - name: Download Vivaldi package for the Live image
         run: |
-          mkdir -p config/packages.chroot
+          mkdir -p config/includes.chroot/opt/jean-os/packages
           curl --fail --location --retry 3 \
             https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
-            --output config/packages.chroot/vivaldi-stable_amd64.deb
+            --output config/includes.chroot/opt/jean-os/packages/vivaldi-stable_amd64.deb
       - name: Configure and build
         run: |
           sudo lb clean --purge || true
