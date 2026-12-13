@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+lb config \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --binary-images iso-hybrid \
+  --debian-installer false \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --bootappend-live "boot=live components persistence username=jean hostname=jean-os locales=ro_RO.UTF-8 keyboard-layouts=ro"
