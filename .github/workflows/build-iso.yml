@@ -27,6 +27,14 @@ jobs:
             https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
             --output config/includes.chroot/opt/jean-os/packages/vivaldi-stable_amd64.deb
 
+      - name: Download latest yt-dlp
+        run: |
+          mkdir -p config/includes.chroot/usr/local/bin
+          curl --fail --location --retry 3 \
+            https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
+            --output config/includes.chroot/usr/local/bin/yt-dlp
+          chmod +x config/includes.chroot/usr/local/bin/yt-dlp
+
       # Ubuntu's live-build is an old fork that looks for isolinux files in the
       # wrong place for Debian trixie, so build with Debian's own live-build.
       - name: Build ISO in Debian trixie container

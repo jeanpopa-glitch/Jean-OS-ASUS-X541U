@@ -1,0 +1,55 @@
+#!/bin/sh
+# Jean OS video downloader (yt-dlp + ffmpeg), with simple dialogs.
+TITLE="Descărcare video"
+URL=$(python3 -c 'import sys,urllib.parse as u
+q=u.urlparse(sys.argv[1]).query if len(sys.argv)>1 else ""
+print(u.parse_qs(q).get("url",[""])[0])' "$1" 2>/dev/null)
+
+URL=$(zenity --entry --title="$TITLE" --width=560 \
+  --text="Adresa clipului (YouTube, Facebook, TikTok, Instagram etc.):" \
+  --entry-text="$URL" 2>/dev/null) || exit 0
+case "$URL" in
+  http://*|https://*) ;;
+  *) zenity --error --title="$TITLE" --text="Adresa trebuie să înceapă cu https://" 2>/dev/null; exit 1 ;;
+esac
+
+FMT=$(zenity --list --radiolist --title="$TITLE" --text="Ce vrei să descarci?" \
+  --column="" --column="Format" TRUE "Video MP4" FALSE "Doar audio MP3" \
+  --width=380 --height=230 2>/dev/null) || exit 0
+
+OUT="$HOME/Downloads/Video"; mkdir -p "$OUT"
+
+# Keep a user copy of yt-dlp that can update itself (sites change often).
+YT="$HOME/.local/bin/yt-dlp"
+if [ ! -x "$YT" ]; then mkdir -p "$HOME/.local/bin"; cp /usr/local/bin/yt-dlp "$YT"; chmod +x "$YT"; fi
+timeout 60 "$YT" -U >/dev/null 2>&1 || true
+
+if [ "$FMT" = "Doar audio MP3" ]; then
+  set -- -x --audio-format mp3 --audio-quality 0
+else
+  set -- -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4
+fi
+
+LOG=$(mktemp /tmp/jean-os-video.XXXXXX)
+(
+  "$YT" "$@" --js-runtimes node --no-playlist --newline \
+    -o "$OUT/%(title).90B.%(ext)s" -- "$URL" >"$LOG" 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    P=$(grep -o '\[download\] *[0-9.]*%' "$LOG" | tail -n1 | grep -o '[0-9]*' | head -n1)
+    [ -n "$P" ] && [ "$P" -ge 100 ] && P=99
+    echo "${P:-1}"; echo "# Se descarcă… ${P:-0}%"; sleep 1
+  done
+  wait $PID; echo $? >"$LOG.rc"; echo 100
+) | zenity --progress --title="$TITLE" --text="Pornesc descărcarea…" --auto-close --width=440 2>/dev/null
+
+RC=$(cat "$LOG.rc" 2>/dev/null || echo 1)
+if [ "$RC" = "0" ]; then
+  zenity --question --title="$TITLE" --text="Gata! Fișierul este în Downloads › Video.\n\nDeschid dosarul?" \
+    --ok-label="Deschide" --cancel-label="Închide" 2>/dev/null && thunar "$OUT" &
+else
+  ERR=$(grep -m1 'ERROR' "$LOG" | cut -c1-300)
+  zenity --error --title="$TITLE" --width=480 \
+    --text="Descărcarea nu a reușit.\n\n${ERR:-A fost anulată sau nu există conexiune la internet.}" 2>/dev/null
+fi
+rm -f "$LOG" "$LOG.rc"

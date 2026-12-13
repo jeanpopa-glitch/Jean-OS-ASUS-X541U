@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Jean OS
+Exec=/usr/local/bin/jean-os-open %u
+MimeType=x-scheme-handler/jeanos;
+NoDisplay=true

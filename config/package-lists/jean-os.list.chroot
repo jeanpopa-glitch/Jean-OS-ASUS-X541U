@@ -49,3 +49,6 @@ x11-xkb-utils
 zenity
 plymouth
 plymouth-themes
+python3
+ffmpeg
+nodejs

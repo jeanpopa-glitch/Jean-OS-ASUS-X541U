@@ -3,3 +3,4 @@ binary/
 .cache/
 *.iso
 *.log
+config/includes.chroot/usr/local/bin/yt-dlp

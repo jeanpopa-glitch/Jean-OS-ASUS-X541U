@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jean OS 2.0 — AI Workstation</title>
+<title>Jean OS 2.0 — Retail &amp; Proiecte</title>
 <style>
 :root{
   --bg:#030b22; --panel:rgba(10,28,70,.72); --line:rgba(80,140,255,.35);
@@ -159,16 +159,59 @@ main{min-width:0}
   .wrap{grid-template-columns:1fr}.side{display:none}.ai{grid-template-columns:1fr}
   .dock .items a:nth-child(n+7){display:none}
 }
+/* views */
+.view{display:none}.view.on{display:block}
+.vh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 12px}
+.vh h2{margin:0;font-size:30px;letter-spacing:-.5px}
+.vh small{color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{background:#06173d;border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 9px;font-size:14px;min-width:0}
+.b{background:linear-gradient(180deg,#1f78ff,#0c4fd0);color:#fff;border:1px solid #6aa8ff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b.g{background:#0f2b62;border-color:var(--line);font-weight:500}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* kanban */
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.col{background:rgba(6,20,52,.75);border:1px solid var(--line);border-radius:12px;padding:8px;height:300px;overflow:auto}
+.col h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;color:#dbe7ff}
+.col h4 span{background:#14357a;border-radius:999px;padding:0 8px;font-size:12.5px}
+.kc{background:linear-gradient(180deg,#14336f,#0c2252);border:1px solid #2d5aa8;border-left:4px solid #1f8bff;border-radius:9px;padding:7px 8px;margin-bottom:7px;font-size:13.5px}
+.kc.late{border-left-color:#ff5a4a}.kc.done{border-left-color:#2fd27a;opacity:.85}
+.kc b{display:block;font-size:14px;margin-bottom:2px}
+.kc .m{color:var(--muted);font-size:12px}
+.kc .a{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.kc .a button{background:#0b2560;border:1px solid var(--line);color:#cfe0ff;border-radius:6px;font-size:12px;padding:1px 7px;cursor:pointer}
+/* sales */
+.kpi{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
+.in{display:grid;grid-template-columns:1fr 130px;gap:6px 10px;align-items:center;font-size:14px}
+.in .f{text-align:right}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{background:rgba(6,20,52,.8);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.t small{color:var(--muted);font-size:12px;display:block}
+.t b{font-size:21px}
+.t.ok b{color:#4be38f}.t.bad b{color:#ff7b6b}
+.sim{margin-top:10px;font-size:14px}
+.sim label{display:grid;grid-template-columns:150px 1fr 52px;gap:8px;align-items:center;margin:3px 0}
+.sim input[type=range]{accent-color:var(--blue)}
+.sim .res{margin-top:6px;font-size:15px}
+.sim .res b{color:#4be38f}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pr{background:#0d2759;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#fff;text-align:left;cursor:pointer;font-size:13.5px}
+.pr:hover{outline:2px solid #4b9fff}
+.pr small{display:block;color:var(--muted);font-size:12px}
+/* video */
+.vd{display:flex;gap:10px;margin:8px 0 12px}
+.vd .f{flex:1;font-size:16px;padding:12px 14px;border-radius:12px}
+.steps{margin:0;padding-left:20px;color:#d5e2ff;font-size:14.5px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- TOP BAR -->
   <header class="top">
     <div class="logo">
       <svg class="ring" viewBox="0 0 100 100" aria-hidden="true" id="ring"></svg>
-      <div><b>Jean OS <span>2.0</span></b><small>AI Workstation – European Edition</small></div>
+      <div><b>Jean OS <span>2.0</span></b><small>Retail &amp; Proiecte – European Edition</small></div>
     </div>
     <div class="status">
       <span id="net" title="Conexiune"><svg viewBox="0 0 24 24"><path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM4.2 12.4a11 11 0 0 1 15.6 0l-1.6 1.6a8.7 8.7 0 0 0-12.4 0zM1 9.2a15.6 15.6 0 0 1 22 0l-1.6 1.6a13.3 13.3 0 0 0-18.8 0zM7.4 15.6a6.5 6.5 0 0 1 9.2 0L15 17.2a4.2 4.2 0 0 0-6 0z"/></svg></span>
@@ -177,70 +220,144 @@ main{min-width:0}
     </div>
   </header>
 
-  <!-- SIDEBAR -->
   <nav class="side panel">
-    <a class="on" href="#"><span class="ic" style="background:#1f6fe8">⌂</span>Acasă</a>
-    <a href="#ai"><span class="ic" style="background:#3a55d6">✦</span>Asistenți AI</a>
-    <a href="https://www.qwant.com/"><span class="ic" style="background:#1d7fd6">◍</span>Browser</a>
+    <a href="#acasa" data-v="acasa"><span class="ic" style="background:#1f6fe8">⌂</span>Acasă</a>
+    <a href="#proiecte" data-v="proiecte"><span class="ic" style="background:#7b4fd6">▦</span>Proiecte</a>
+    <a href="#vanzari" data-v="vanzari"><span class="ic" style="background:#1f9d6b">↗</span>Vânzări retail</a>
+    <a href="#video" data-v="video"><span class="ic" style="background:#e62117">⤓</span>Descărcare video</a>
     <a href="https://mail.google.com/"><span class="ic" style="background:#d93b30">M</span>Email (Gmail)</a>
+    <a href="https://teams.microsoft.com/"><span class="ic" style="background:#5b5fc7">T</span>Teams</a>
     <a href="https://web.whatsapp.com/"><span class="ic" style="background:#25a55a">✆</span>WhatsApp Web</a>
-    <a href="file:///home/jean/Downloads/"><span class="ic" style="background:#e9a23b">▤</span>Fișiere</a>
-    <a href="https://www.office.com/"><span class="ic" style="background:#d4502a">O</span>Office</a>
-    <a href="https://drive.google.com/"><span class="ic" style="background:#2f8ae0">☁</span>Cloud (Drive)</a>
-    <a href="https://onedrive.live.com/"><span class="ic" style="background:#1b6fc8">☁</span>OneDrive</a>
-    <a href="vivaldi://extensions"><span class="ic" style="background:#7b4fd6">✚</span>Extensii</a>
-    <a href="file:///usr/share/doc/jean-os/"><span class="ic" style="background:#5d6f94">?</span>Ajutor &amp; Ghid</a>
+    <a href="jeanos://files"><span class="ic" style="background:#e9a23b">▤</span>Fișiere</a>
+    <a href="jeanos://wifi"><span class="ic" style="background:#1d7fd6">≋</span>Wi-Fi</a>
+    <a href="jeanos://power"><span class="ic" style="background:#5d6f94">⏻</span>Oprire</a>
   </nav>
 
-  <!-- MAIN -->
   <main>
-    <section class="hero">
-      <h1>Jean OS <span>2.0</span></h1>
-      <div class="sub">AI Workstation – European Edition</div>
-      <div class="tags">ChatGPT<i>•</i>Claude<i>•</i>Gemini<i>•</i>Productivitate<i>•</i>Comunicare</div>
+    <!-- ACASĂ -->
+    <section class="view" id="v-acasa">
+      <div class="hero">
+        <h1>Jean OS <span>2.0</span></h1>
+        <div class="sub">Retail &amp; Proiecte – European Edition</div>
+        <div class="tags">Asistenți AI<i>•</i>Proiecte<i>•</i>Creștere vânzări<i>•</i>Comunicare</div>
+      </div>
+      <div class="ai">
+        <a class="card gpt" href="https://chatgpt.com/">
+          <div class="h"><span class="badge">◎</span><div><strong>ChatGPT</strong><em>OpenAI</em></div></div>
+          <p>AI principal</p><span class="btn">Deschide ChatGPT ›</span></a>
+        <a class="card cla" href="https://claude.ai/">
+          <div class="h"><span class="badge">✳</span><div><strong>Claude</strong><em>Anthropic</em></div></div>
+          <p>AI principal</p><span class="btn">Deschide Claude ›</span></a>
+        <a class="card gem" href="https://gemini.google.com/">
+          <div class="h"><span class="badge">✦</span><div><strong>Gemini</strong><em>Google</em></div></div>
+          <p>AI principal</p><span class="btn">Deschide Gemini ›</span></a>
+      </div>
+      <div class="apps">
+        <a class="app" href="#proiecte"><span class="ic" style="background:#7b4fd6">▦</span>Proiecte</a>
+        <a class="app" href="#vanzari"><span class="ic" style="background:#1f9d6b">↗</span>Vânzări</a>
+        <a class="app" href="https://www.office.com/"><span class="ic" style="background:#d4502a">O</span>Office 365</a>
+        <a class="app" href="https://planner.cloud.microsoft/"><span class="ic" style="background:#31752f">P</span>Planner</a>
+        <a class="app" href="https://app.powerbi.com/"><span class="ic" style="background:#e8b10b;color:#222">▮</span>Power BI</a>
+        <a class="app" href="https://drive.google.com/"><span class="ic" style="background:#2f8ae0">▲</span>Drive</a>
+        <a class="app" href="https://calendar.google.com/"><span class="ic" style="background:#2b7de9" id="calday">31</span>Calendar</a>
+        <a class="app" href="#video"><span class="ic" style="background:#e62117">⤓</span>Video</a>
+        <a class="app" href="https://www.youtube.com/"><span class="ic" style="background:#e62117">▶</span>YouTube</a>
+      </div>
+      <form class="search" id="search">
+        <span aria-hidden="true" style="font-size:20px">⌕</span>
+        <input id="q" placeholder="Caută pe web sau scrie o adresă…" aria-label="Căutare">
+        <select id="engine" aria-label="Motor de căutare">
+          <option value="https://www.qwant.com/?q=">Qwant</option>
+          <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+          <option value="https://www.google.com/search?q=">Google</option>
+          <option value="https://www.ecosia.org/search?q=">Ecosia</option>
+        </select>
+        <button>Caută</button>
+      </form>
     </section>
 
-    <section class="ai" id="ai">
-      <a class="card gpt" href="https://chatgpt.com/">
-        <div class="h"><span class="badge">◎</span><div><strong>ChatGPT</strong><em>OpenAI</em></div></div>
-        <p>AI principal</p><span class="btn">Deschide ChatGPT ›</span>
-      </a>
-      <a class="card cla" href="https://claude.ai/">
-        <div class="h"><span class="badge">✳</span><div><strong>Claude</strong><em>Anthropic</em></div></div>
-        <p>AI principal</p><span class="btn">Deschide Claude ›</span>
-      </a>
-      <a class="card gem" href="https://gemini.google.com/">
-        <div class="h"><span class="badge">✦</span><div><strong>Gemini</strong><em>Google</em></div></div>
-        <p>AI principal</p><span class="btn">Deschide Gemini ›</span>
-      </a>
+    <!-- PROIECTE -->
+    <section class="view" id="v-proiecte">
+      <div class="vh"><h2>▦ Proiecte</h2><small>Tablă de lucru salvată pe acest calculator</small></div>
+      <form class="box row" id="pf">
+        <input class="f" id="p-t" placeholder="Sarcină / proiect" style="flex:2" required>
+        <input class="f" id="p-r" placeholder="Responsabil" style="flex:1">
+        <input class="f" id="p-m" placeholder="Magazin / raion" style="flex:1">
+        <input class="f" id="p-d" type="date" title="Termen">
+        <button class="b">Adaugă</button>
+      </form>
+      <div class="kb">
+        <div class="col" data-s="0"><h4>De făcut <span></span></h4></div>
+        <div class="col" data-s="1"><h4>În lucru <span></span></h4></div>
+        <div class="col" data-s="2"><h4>Finalizat <span></span></h4></div>
+      </div>
+      <div class="links">
+        <button class="b g" id="csv">⤓ Export Excel (CSV)</button>
+        <button class="b g" data-ai="Ajută-mă să fac un plan de proiect pentru: [descrie proiectul]. Vreau etape, responsabili, termene și riscuri, sub formă de tabel.">✳ Plan de proiect cu AI</button>
+        <a class="b g" href="https://planner.cloud.microsoft/">Microsoft Planner</a>
+        <a class="b g" href="https://teams.microsoft.com/">Teams</a>
+        <a class="b g" href="https://www.office.com/launch/excel">Excel online</a>
+      </div>
     </section>
 
-    <section class="apps">
-      <a class="app" href="https://mail.google.com/"><span class="ic" style="background:#d93b30">M</span>Gmail</a>
-      <a class="app" href="https://web.whatsapp.com/"><span class="ic" style="background:#25a55a">✆</span>WhatsApp Web</a>
-      <a class="app" href="https://drive.google.com/"><span class="ic" style="background:#2f8ae0">▲</span>Google Drive</a>
-      <a class="app" href="https://www.office.com/"><span class="ic" style="background:#d4502a">O</span>Office 365</a>
-      <a class="app" href="https://teams.microsoft.com/"><span class="ic" style="background:#5b5fc7">T</span>Teams</a>
-      <a class="app" href="https://www.youtube.com/"><span class="ic" style="background:#e62117">▶</span>YouTube</a>
-      <a class="app" href="https://calendar.google.com/"><span class="ic" style="background:#2b7de9" id="calday">31</span>Calendar</a>
-      <a class="app" href="https://www.google.com/maps"><span class="ic" style="background:#2ea05a">⌖</span>Maps</a>
-      <a class="app" href="https://www.qwant.com/"><span class="ic" style="background:#7a55d8">Q</span>Qwant</a>
+    <!-- VÂNZĂRI -->
+    <section class="view" id="v-vanzari">
+      <div class="vh"><h2>↗ Vânzări retail</h2><small>Indicatori, simulare și idei de creștere</small></div>
+      <div class="kpi">
+        <div class="box">
+          <div class="in">
+            <label for="k-s">Vânzări (lei)</label><input class="f" id="k-s" type="number" min="0" step="any">
+            <label for="k-b">Număr bonuri</label><input class="f" id="k-b" type="number" min="0">
+            <label for="k-t">Trafic (clienți intrați)</label><input class="f" id="k-t" type="number" min="0">
+            <label for="k-m">Marjă brută (%)</label><input class="f" id="k-m" type="number" min="0" max="100" step="any">
+            <label for="k-o">Obiectiv vânzări (lei)</label><input class="f" id="k-o" type="number" min="0" step="any">
+          </div>
+          <div class="sim">
+            <label>Coș mediu mai mare<input type="range" id="s-c" min="0" max="20" value="5"><span id="s-cv"></span></label>
+            <label>Conversie mai mare<input type="range" id="s-v" min="0" max="20" value="3"><span id="s-vv"></span></label>
+            <div class="res" id="s-res"></div>
+          </div>
+        </div>
+        <div>
+          <div class="tiles">
+            <div class="t"><small>Coș mediu</small><b id="o-c">–</b></div>
+            <div class="t"><small>Rată de conversie</small><b id="o-v">–</b></div>
+            <div class="t"><small>Marjă brută (lei)</small><b id="o-m">–</b></div>
+            <div class="t" id="o-ot"><small>Realizare obiectiv</small><b id="o-o">–</b></div>
+          </div>
+          <div class="prompts">
+            <button class="pr" data-kpi="1" data-ai="Analizează aceste rezultate ale magazinului și spune-mi unde pierd vânzări și ce 3 acțiuni să fac săptămâna asta:">📊 Analizează KPI-urile<small>trimite cifrele la AI</small></button>
+            <button class="pr" data-ai="Fă-mi un plan de creștere a vânzărilor pentru raionul [nume raion] dintr-un magazin cash &amp; carry: expunere, promoții, rupturi de stoc, cross-selling. Pe 4 săptămâni, cu responsabili.">🛒 Plan creștere raion<small>4 săptămâni, pe acțiuni</small></button>
+            <button class="pr" data-ai="Propune-mi 5 idei de promoții pentru săptămâna viitoare într-un magazin cash &amp; carry, pentru clienți HoReCa și comercianți, cu mecanica fiecărei promoții.">🏷 Idei de promoții<small>HoReCa și comercianți</small></button>
+            <button class="pr" data-ai="Cum reduc pierderile (produse expirate, declasate, rupturi de stoc) într-un raion de produse proaspete? Dă-mi o listă de verificare zilnică.">♻ Reducere pierderi<small>listă de verificare zilnică</small></button>
+          </div>
+          <div class="row" style="margin-top:8px;font-size:13px;color:var(--muted)">Deschide în:
+            <select class="f" id="ai-pick"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select>
+            <a class="b g" href="https://app.powerbi.com/">Power BI</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <form class="search" id="search">
-      <span aria-hidden="true" style="font-size:20px">⌕</span>
-      <input id="q" name="q" placeholder="Caută pe web sau scrie o adresă…" aria-label="Căutare" autofocus>
-      <select id="engine" aria-label="Motor de căutare">
-        <option value="https://www.qwant.com/?q=">Qwant</option>
-        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
-        <option value="https://www.google.com/search?q=">Google</option>
-        <option value="https://www.ecosia.org/search?q=">Ecosia</option>
-      </select>
-      <button>Caută</button>
-    </form>
+    <!-- VIDEO -->
+    <section class="view" id="v-video">
+      <div class="vh"><h2>⤓ Descărcare video</h2><small>YouTube, Facebook, TikTok, Instagram, Vimeo și altele</small></div>
+      <div class="box">
+        <form class="vd" id="vf">
+          <input class="f" id="v-url" type="url" placeholder="Lipește aici adresa clipului (https://…)" required>
+          <button class="b">Descarcă</button>
+        </form>
+        <ol class="steps">
+          <li>Copiază adresa clipului din browser și lipește-o mai sus.</li>
+          <li>Alege <b>Video MP4</b> sau <b>Doar audio MP3</b> în fereastra care apare.</li>
+          <li>Fișierul ajunge în <b>Downloads › Video</b>.</li>
+        </ol>
+        <p class="note" style="margin-top:10px">Descarcă doar clipuri pe care ai dreptul să le salvezi (ale tale, cu licență liberă sau cu acordul autorului). Prima dată, browserul poate întreba dacă permiți deschiderea aplicației — bifează „Permite întotdeauna”.</p>
+        <div class="links"><a class="b g" href="jeanos://files">▤ Deschide Downloads</a></div>
+      </div>
+    </section>
   </main>
 
-  <!-- RIGHT COLUMN -->
   <aside class="right">
     <div class="panel">
       <h3>🗓 Agenda de lucru</h3>
@@ -251,99 +368,147 @@ main{min-width:0}
       </form>
       <a class="pill" href="https://calendar.google.com/">Vezi agenda completă</a>
     </div>
-
-    <div class="panel">
-      <h3>⤓ Descărcări</h3>
-      <a class="pill" href="file:///home/jean/Downloads/">Deschide dosarul Descărcări</a>
-    </div>
-
     <div class="panel">
       <h3>⌨ Comenzi rapide</h3>
       <ul class="keys">
         <li><kbd>Ctrl+Alt+W</kbd>Conectare Wi-Fi</li>
         <li><kbd>Ctrl+Alt+H</kbd>Înapoi acasă</li>
+        <li><kbd>Ctrl+Alt+V</kbd>Descărcare video</li>
         <li><kbd>Alt+F4</kbd>Închide aplicația</li>
         <li><kbd>Ctrl+Alt+Del</kbd>Oprire / Repornire</li>
       </ul>
       <p class="note">Datele salvate pe stick nu sunt criptate.</p>
     </div>
-    <div class="tagline"><b>★ ★ ★</b><br>Un sistem european pentru munca inteligentă, productivitate și libertate online.</div>
+    <div class="tagline"><b>★ ★ ★</b><br>Un sistem european pentru proiecte bine conduse și vânzări în creștere.</div>
   </aside>
 </div>
 
-
-<!-- DOCK -->
 <nav class="dock">
-  <a class="start" href="#" title="Acasă">▦</a>
+  <a class="start" href="#acasa" title="Acasă">⌂</a>
   <div class="items">
     <a class="d" href="https://chatgpt.com/" title="ChatGPT"><span class="ic" style="background:#0f5a57;border:1px solid #2fe0c0">◎</span></a>
     <a class="d" href="https://claude.ai/" title="Claude"><span class="ic" style="background:#e2672f">✳</span></a>
     <a class="d" href="https://gemini.google.com/" title="Gemini"><span class="ic" style="background:#1f3b9c;color:#9db8ff">✦</span></a>
+    <a class="d" href="#proiecte" title="Proiecte"><span class="ic" style="background:#7b4fd6">▦</span></a>
+    <a class="d" href="#vanzari" title="Vânzări retail"><span class="ic" style="background:#1f9d6b">↗</span></a>
     <a class="d" href="https://mail.google.com/" title="Gmail"><span class="ic" style="background:#d93b30">M</span></a>
     <a class="d" href="https://web.whatsapp.com/" title="WhatsApp Web"><span class="ic" style="background:#25a55a">✆</span></a>
-    <a class="d" href="https://drive.google.com/" title="Google Drive"><span class="ic" style="background:#2f8ae0">▲</span></a>
     <a class="d" href="https://www.office.com/" title="Office 365"><span class="ic" style="background:#d4502a">O</span></a>
     <a class="d" href="https://teams.microsoft.com/" title="Teams"><span class="ic" style="background:#5b5fc7">T</span></a>
-    <a class="d" href="https://www.youtube.com/" title="YouTube"><span class="ic" style="background:#e62117">▶</span></a>
-    <a class="d" href="file:///home/jean/Downloads/" title="Descărcări"><span class="ic" style="background:#e9a23b">▤</span></a>
+    <a class="d" href="#video" title="Descărcare video"><span class="ic" style="background:#e62117">⤓</span></a>
+    <a class="d" href="jeanos://files" title="Fișiere"><span class="ic" style="background:#e9a23b">▤</span></a>
   </div>
 </nav>
 
 <script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
 // ring of 12 stars
-(function(){
-  const s=document.getElementById('ring');let h='';
-  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=50+38*Math.sin(a),y=50-38*Math.cos(a);
-    h+=`<text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" fill="#ffd21f">★</text>`;}
-  s.innerHTML=h;
-})();
+(function(){let h='';for(let i=0;i<12;i++){const a=i*Math.PI/6,x=50+38*Math.sin(a),y=50-38*Math.cos(a);
+  h+=`<text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" fill="#ffd21f">★</text>`;}$('ring').innerHTML=h;})();
 
-// clock & date
-const zile=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
-const luni=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Noi','Dec'];
-function tick(){const d=new Date();
-  document.getElementById('time').textContent=d.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('date').textContent=`${zile[d.getDay()]}, ${d.getDate()} ${luni[d.getMonth()]} ${d.getFullYear()}`;
-  document.getElementById('calday').textContent=d.getDate();}
+// views
+function show(){const v=(location.hash.slice(1)||'acasa');const id=$('v-'+v)?v:'acasa';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+id));
+  document.querySelectorAll('.side a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===id));}
+addEventListener('hashchange',show);show();
+
+// clock, battery, network
+const zile=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'],luni=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Noi','Dec'];
+function tick(){const d=new Date();$('time').textContent=d.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
+  $('date').textContent=`${zile[d.getDay()]}, ${d.getDate()} ${luni[d.getMonth()]} ${d.getFullYear()}`;$('calday').textContent=d.getDate();}
 tick();setInterval(tick,10000);
-
-// battery (if the browser exposes it)
-if(navigator.getBattery){navigator.getBattery().then(b=>{const u=()=>{
-  document.getElementById('batt').innerHTML=`${b.charging?'⚡':'🔋'} ${Math.round(b.level*100)}%`;};
+if(navigator.getBattery){navigator.getBattery().then(b=>{const u=()=>{$('batt').innerHTML=`${b.charging?'⚡':'🔋'} ${Math.round(b.level*100)}%`;};
   u();b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);}).catch(()=>{});}
+function net(){$('net').style.opacity=navigator.onLine?1:.35;}addEventListener('online',net);addEventListener('offline',net);net();
 
-// online status
-function net(){document.getElementById('net').style.opacity=navigator.onLine?1:.35;}
-addEventListener('online',net);addEventListener('offline',net);net();
+// search
+$('search').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+  const url=/^(https?:\/\/)/i.test(q)?q:(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)?'https://'+q:null);
+  window.open(url||$('engine').value+encodeURIComponent(q),'_blank','noopener');$('q').value='';});
 
-// search: URL or query
-document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();
-  const q=document.getElementById('q').value.trim();if(!q)return;
-  const url=/^(https?:\/\/|file:\/\/)/i.test(q)?q:(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)?'https://'+q:null);
-  location.href=url||document.getElementById('engine').value+encodeURIComponent(q);});
-
-// agenda (saved in this browser)
-const KEY='jeanos.todo';
-let todo;try{todo=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!Array.isArray(todo))todo=[{t:'Analiză proiect',h:'11:00'},{t:'Întâlnire Teams',h:'14:00'},{t:'Raport săptămânal',h:'16:30'}];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(todo))}catch(e){}}
-function render(){const ul=document.getElementById('todo');ul.innerHTML='';
+// agenda
+let todo=store.get('jeanos.todo',null);
+if(!Array.isArray(todo))todo=[{t:'Analiză vânzări săptămână',h:'09:00'},{t:'Ședință Teams echipă',h:'14:00'},{t:'Raport săptămânal',h:'16:30'}];
+function renderTodo(){const ul=$('todo');ul.innerHTML='';
   todo.slice().sort((a,b)=>(a.h||'99').localeCompare(b.h||'99')).forEach(it=>{
     const li=document.createElement('li');if(it.d)li.className='done';
-    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.d;
-    cb.onchange=()=>{it.d=cb.checked;save();render();};
-    const sp=document.createElement('span');sp.textContent=it.t;
-    const tm=document.createElement('time');tm.textContent=it.h||'';
-    const x=document.createElement('button');x.textContent='✕';x.title='Șterge';
-    x.onclick=()=>{todo.splice(todo.indexOf(it),1);save();render();};
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.d;cb.onchange=()=>{it.d=cb.checked;store.set('jeanos.todo',todo);renderTodo();};
+    const sp=document.createElement('span');sp.textContent=it.t;const tm=document.createElement('time');tm.textContent=it.h||'';
+    const x=document.createElement('button');x.textContent='✕';x.title='Șterge';x.onclick=()=>{todo.splice(todo.indexOf(it),1);store.set('jeanos.todo',todo);renderTodo();};
     li.append(cb,sp,tm,x);ul.append(li);});}
-document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();
-  const t=document.getElementById('tt').value.trim();if(!t)return;
-  todo.push({t,h:document.getElementById('th').value});save();render();e.target.reset();});
-document.getElementById('th').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addf').requestSubmit();});
-render();
+$('addf').addEventListener('submit',e=>{e.preventDefault();const t=$('tt').value.trim();if(!t)return;
+  todo.push({t,h:$('th').value});store.set('jeanos.todo',todo);renderTodo();e.target.reset();});
+$('th').addEventListener('keydown',e=>{if(e.key==='Enter')$('addf').requestSubmit();});
+renderTodo();
 
-// Web services open in their own window above the start page.
+// projects (kanban)
+let proj=store.get('jeanos.proj',null);
+if(!Array.isArray(proj))proj=[
+  {t:'Reorganizare expunere raion legume-fructe',r:'Șef raion',m:'Magazin',d:'',s:1},
+  {t:'Verificare rupturi de stoc top 50 articole',r:'',m:'',d:'',s:0},
+  {t:'Instruire echipă — standarde recepție',r:'',m:'',d:'',s:0}];
+const today=()=>new Date().toISOString().slice(0,10);
+function fmtD(d){if(!d)return'';const[y,m,z]=d.split('-');return `${z}.${m}.${y}`;}
+function renderProj(){document.querySelectorAll('.col').forEach(col=>{const s=+col.dataset.s;
+  col.querySelectorAll('.kc').forEach(n=>n.remove());const items=proj.filter(p=>p.s===s);
+  col.querySelector('h4 span').textContent=items.length;
+  items.forEach(p=>{const c=document.createElement('div');c.className='kc'+(s===2?' done':(p.d&&p.d<today()?' late':''));
+    const b=document.createElement('b');b.textContent=p.t;
+    const m=document.createElement('div');m.className='m';m.textContent=[p.r,p.m,p.d?('termen '+fmtD(p.d)):''].filter(Boolean).join(' · ');
+    const a=document.createElement('div');a.className='a';
+    const btn=(txt,title,fn)=>{const x=document.createElement('button');x.textContent=txt;x.title=title;x.onclick=fn;a.append(x);};
+    if(s>0)btn('←','Înapoi',()=>{p.s--;saveP();});
+    if(s<2)btn('→','Mai departe',()=>{p.s++;saveP();});
+    btn('✕','Șterge',()=>{if(confirm('Ștergi „'+p.t+'”?')){proj.splice(proj.indexOf(p),1);saveP();}});
+    c.append(b,m,a);col.append(c);});});}
+function saveP(){store.set('jeanos.proj',proj);renderProj();}
+$('pf').addEventListener('submit',e=>{e.preventDefault();
+  proj.push({t:$('p-t').value.trim(),r:$('p-r').value.trim(),m:$('p-m').value.trim(),d:$('p-d').value,s:0});saveP();e.target.reset();});
+$('csv').onclick=()=>{const st=['De făcut','În lucru','Finalizat'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Sarcină','Responsabil','Magazin / raion','Termen','Stare']].concat(proj.map(p=>[p.t,p.r,p.m,fmtD(p.d),st[p.s]]));
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Proiecte_'+today()+'.csv';a.click();};
+renderProj();
+
+// sales KPIs
+const K=['k-s','k-b','k-t','k-m','k-o'];const kv=store.get('jeanos.kpi',{});
+K.forEach(id=>{if(kv[id]!=null)$(id).value=kv[id];$(id).addEventListener('input',calc);});
+['s-c','s-v'].forEach(id=>$(id).addEventListener('input',calc));
+const lei=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:0})+' lei';
+const pct=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:1})+'%';
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:null;}
+let kpiText='';
+function calc(){const o={};K.forEach(id=>o[id]=$(id).value);store.set('jeanos.kpi',o);
+  const s=num('k-s'),b=num('k-b'),t=num('k-t'),m=num('k-m'),ob=num('k-o');
+  const cos=s&&b?s/b:null,conv=b&&t?b/t*100:null,mar=s!=null&&m!=null?s*m/100:null,real=s!=null&&ob?s/ob*100:null;
+  $('o-c').textContent=cos?lei(cos):'–';$('o-v').textContent=conv?pct(conv):'–';
+  $('o-m').textContent=mar!=null?lei(mar):'–';$('o-o').textContent=real!=null?pct(real):'–';
+  $('o-ot').className='t'+(real==null?'':real>=100?' ok':' bad');
+  const c=+$('s-c').value,v=+$('s-v').value;$('s-cv').textContent='+'+c+'%';$('s-vv').textContent='+'+v+'%';
+  if(s){const n=s*(1+c/100)*(1+v/100);
+    $('s-res').innerHTML=`Vânzări estimate: <b>${lei(n)}</b> (<b>+${lei(n-s)}</b>)`+(m!=null?` · marjă în plus ≈ ${lei((n-s)*m/100)}`:'');}
+  else $('s-res').textContent='Completează vânzările ca să vezi efectul.';
+  kpiText=[s!=null?`Vânzări: ${lei(s)}`:'',b!=null?`Bonuri: ${b}`:'',t!=null?`Trafic: ${t} clienți`:'',cos?`Coș mediu: ${lei(cos)}`:'',
+    conv?`Conversie: ${pct(conv)}`:'',m!=null?`Marjă brută: ${pct(m)}`:'',ob?`Obiectiv: ${lei(ob)} (realizat ${pct(real)})`:''].filter(Boolean).join('; ');}
+calc();
+
+// AI prompts
+const AI={claude:q=>'https://claude.ai/new?q='+encodeURIComponent(q),chatgpt:q=>'https://chatgpt.com/?q='+encodeURIComponent(q),
+  gemini:()=>'https://gemini.google.com/app'};
+$('ai-pick').value=store.get('jeanos.ai','claude');$('ai-pick').onchange=()=>store.set('jeanos.ai',$('ai-pick').value);
+document.querySelectorAll('[data-ai]').forEach(btn=>btn.addEventListener('click',()=>{
+  let q=btn.dataset.ai;if(btn.dataset.kpi)q+=' '+(kpiText||'[completează cifrele]');
+  try{navigator.clipboard.writeText(q)}catch(e){}
+  const pick=$('ai-pick').value;window.open(AI[pick](q),'_blank','noopener');}));
+
+// video download (handled by the system helper)
+$('vf').addEventListener('submit',e=>{e.preventDefault();const u=$('v-url').value.trim();if(!u)return;
+  location.href='jeanos://video?url='+encodeURIComponent(u);});
+
+// web services open in their own window above the start page
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
 </script>
 </body>

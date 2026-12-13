@@ -1,0 +1,9 @@
+#!/bin/sh
+# Handles jeanos:// links from the start page. Only fixed actions are allowed.
+case "$1" in
+  jeanos://wifi*)  exec /usr/local/bin/jean-os-wifi ;;
+  jeanos://power*) exec /usr/local/bin/jean-os-power ;;
+  jeanos://files*) mkdir -p "$HOME/Downloads"; exec thunar "$HOME/Downloads" ;;
+  jeanos://video*) exec /usr/local/bin/jean-os-video "$1" ;;
+esac
+exit 0

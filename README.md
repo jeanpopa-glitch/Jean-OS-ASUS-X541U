@@ -46,3 +46,13 @@ it reopens automatically.
 | Ctrl+Alt+Del / power key | Shut down / restart |
 | Ctrl+Alt+T | Terminal |
 | Ctrl+Alt+F | File manager |
+| Ctrl+Alt+V | Video downloader |
+
+## Start page sections
+
+- **Acasă** — AI assistants, work apps, web search.
+- **Proiecte** — a to-do / in progress / done board (saved in the browser), CSV export for Excel, AI project-plan prompt, links to Planner, Teams and Excel online.
+- **Vânzări retail** — sales, receipts, traffic, gross margin and target; calculates average basket, conversion, margin and target achievement, simulates basket/conversion growth, and sends the figures to Claude, ChatGPT or Gemini with ready-made retail prompts.
+- **Descărcare video** — paste a link; `jean-os-video` runs the latest yt-dlp (downloaded at build time, self-updating in `~/.local/bin`) with ffmpeg and saves MP4 or MP3 to `~/Downloads/Video`. Only download videos you have the right to save.
+
+The page talks to the system through `jeanos://` links (`wifi`, `power`, `files`, `video`), handled by `/usr/local/bin/jean-os-open`, which only runs those fixed actions.
