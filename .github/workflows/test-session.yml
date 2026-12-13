@@ -2,6 +2,8 @@ name: Test Jean OS session
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ "fix/debian-container-build" ]
 
 permissions:
   contents: read
