@@ -31,7 +31,9 @@ ca-certificates
 curl
 wget
 sudo
-policykit-1
+polkitd
+pkexec
+lxqt-policykit
 zram-tools
 firmware-linux
 firmware-linux-nonfree
