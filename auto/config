@@ -7,4 +7,5 @@ lb config \
   --binary-images iso-hybrid \
   --debian-installer false \
   --archive-areas "main contrib non-free non-free-firmware" \
+  --security false \
   --bootappend-live "boot=live components persistence username=jean hostname=jean-os locales=ro_RO.UTF-8 keyboard-layouts=ro"
