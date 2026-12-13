@@ -1,30 +1,338 @@
 <!doctype html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jean OS — AI Workstation</title>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jean OS 2.0 — AI Workstation</title>
 <style>
-:root{color-scheme:dark;--bg:#06132f;--panel:#0b2148;--line:#244d88;--muted:#b7c8e5}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,Segoe UI,sans-serif;color:#f5f8ff;background:radial-gradient(ellipse at 50% 100%,#123c78 0,#071a3b 48%,#040d20 100%);min-height:100vh}
-header{padding:22px 4vw 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #183b70}
-.brand{font-size:clamp(24px,4vw,40px);font-weight:750;letter-spacing:-1px}.brand span{color:#168bff}.sub{color:var(--muted);font-size:14px}
-main{max-width:1150px;margin:auto;padding:26px 4vw 48px}h1{font-size:clamp(25px,4vw,38px);margin:10px 0 4px}h2{font-size:18px;margin:26px 0 12px;color:#dce9ff}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#102d5c,#091a39);border:1px solid #244d88;border-radius:16px;padding:20px;text-decoration:none;color:white;min-height:135px}.card strong{display:block;font-size:22px;margin:8px 0}.card small{color:var(--muted)}.chatgpt{border-color:#2bd7bd}.claude{border-color:#f0a04b}.gemini{border-color:#7799ff}
-.search{display:flex;gap:9px;margin:22px 0}.search input{flex:1;min-width:0;padding:15px;border-radius:12px;border:1px solid #3c78c0;background:#081a39;color:white;font-size:16px}.search button{border:0;border-radius:12px;padding:0 20px;background:#0879e8;color:white;font-weight:700}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.app{padding:14px;border:1px solid #244d88;border-radius:12px;background:#0a2045;color:#fff;text-decoration:none}.app:focus,.app:hover,.card:hover{outline:2px solid #4b9fff}
-.note{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.55}
-@media(max-width:650px){.cards{grid-template-columns:1fr}header{display:block}.card{min-height:unset}}
-</style></head><body>
-<header><div><div class="brand">Jean OS <span>2.0</span></div><div class="sub">AI Workstation · ASUS X541U Edition</div></div><div class="sub">64-bit · Lightweight</div></header>
-<main><h1>Centrul tău de lucru</h1><div class="sub">ChatGPT, Claude și Gemini — acces rapid, fiecare cu propriul cont.</div>
-<section class="cards">
-<a class="card chatgpt" href="https://chatgpt.com/"><div>◉</div><strong>ChatGPT</strong><small>OpenAI · AI principal</small></a>
-<a class="card claude" href="https://claude.ai/"><div>✳</div><strong>Claude</strong><small>Anthropic · AI principal</small></a>
-<a class="card gemini" href="https://gemini.google.com/"><div>✦</div><strong>Gemini</strong><small>Google · AI principal</small></a>
-</section>
-<form class="search" action="https://www.qwant.com/" method="get"><input name="q" placeholder="Caută pe web cu Qwant…" aria-label="Caută pe web"><button>Caută</button></form>
-<h2>Comunicare și productivitate</h2><section class="apps">
-<a class="app" href="https://mail.google.com/">✉ Gmail</a><a class="app" href="https://web.whatsapp.com/">💬 WhatsApp Web</a>
-<a class="app" href="https://drive.google.com/">📁 Google Drive</a><a class="app" href="https://www.office.com/">📄 Microsoft 365</a>
-<a class="app" href="https://teams.microsoft.com/">🎥 Teams</a><a class="app" href="https://calendar.google.com/">📅 Calendar</a>
-<a class="app" href="https://www.youtube.com/">▶ YouTube</a><a class="app" href="https://www.qwant.com/">🔎 Qwant</a>
-</section><p class="note">Pentru 4 GB RAM, încearcă să folosești câte un asistent AI odată. Descărcările se salvează în folderul Downloads. Atenție: datele salvate pe stick nu sunt criptate — nu păstra parole sau sesiuni importante pe el.</p>
-</main></body></html>
+:root{
+  --bg:#030b22; --panel:rgba(10,28,70,.72); --line:rgba(80,140,255,.35);
+  --text:#f2f6ff; --muted:#a9bde2; --blue:#1f8bff; --gold:#ffd21f;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--text);font:15px/1.35 "Noto Sans","DejaVu Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(140% 60% at 50% 118%, rgba(255,190,90,.30) 0, rgba(255,160,60,.10) 22%, transparent 40%),
+    radial-gradient(120% 55% at 50% 125%, #0f3f9a 0, #08245e 30%, transparent 55%),
+    radial-gradient(90% 60% at 50% 0%, #0a2563 0, var(--bg) 70%);
+  overflow-x:hidden;
+}
+/* planet horizon */
+body::before{
+  content:"";position:fixed;left:50%;top:80vh;width:200vw;height:150vh;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1.6px 1.6px at 46% 6%, #ffcf6e 60%, transparent),
+    radial-gradient(1.4px 1.4px at 49% 4%, #ffd98a 60%, transparent),
+    radial-gradient(1.2px 1.2px at 52% 5%, #ffc25a 60%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 7%, #ffd27a 60%, transparent),
+    radial-gradient(1.3px 1.3px at 43% 8%, #ffb84a 60%, transparent),
+    radial-gradient(1.2px 1.2px at 58% 9%, #ffcf6e 60%, transparent),
+    radial-gradient(60% 18% at 50% 6%, rgba(255,170,70,.35), transparent 70%),
+    radial-gradient(closest-side, #071a44 92%, #0b2b6e 97%, #4aa3ff 99.4%, transparent 100%);
+  box-shadow:0 -6px 60px 10px rgba(80,170,255,.55),0 0 160px 40px rgba(40,120,255,.35);
+}
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:230px 1fr 290px;gap:18px;
+  padding:14px 18px 92px;min-height:100vh}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+
+/* top bar */
+.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.ring{width:54px;height:54px;flex:none}
+.logo b{font-size:30px;letter-spacing:-.5px;display:block;line-height:1}
+.logo b span,.hero h1 span{color:var(--blue)}
+.logo small{color:#dbe7ff;font-size:15px}
+.status{display:flex;align-items:center;gap:18px;color:#e8f0ff}
+.status svg{width:22px;height:22px;fill:currentColor}
+.clock{text-align:right;line-height:1.1}
+.clock b{font-size:28px;font-weight:500}
+.clock small{display:block;color:var(--muted);font-size:13px}
+#batt{font-size:14px;display:flex;gap:6px;align-items:center}
+
+/* sidebar */
+.side{padding:10px;align-self:start}
+.side a{display:flex;align-items:center;gap:11px;padding:7px 10px;white-space:nowrap;border-radius:11px;color:var(--text);
+  text-decoration:none;font-size:15px;border-bottom:1px solid rgba(120,160,255,.10)}
+.side a:last-child{border-bottom:0}
+.side a:hover,.side a.on{background:linear-gradient(90deg,#1565e0,#0b3fa8);box-shadow:0 0 0 1px #4a9cff inset,0 0 18px rgba(40,130,255,.45)}
+.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;font-weight:700;flex:none;color:#fff}
+
+/* hero */
+main{min-width:0}
+.hero{text-align:center;margin:4px 0 18px;position:relative}
+.hero h1{margin:0;font-size:clamp(44px,6.2vw,84px);font-weight:800;letter-spacing:-2px;line-height:1;
+  text-shadow:0 0 30px rgba(80,160,255,.35)}
+.hero .sub{font-size:clamp(17px,1.9vw,24px);margin-top:4px}
+.hero .tags{color:#dce8ff;margin-top:12px;font-size:clamp(13px,1.3vw,17px)}
+.hero .tags i{color:var(--muted);font-style:normal;margin:0 8px}
+
+/* AI cards */
+.ai{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:18px;padding:18px 18px 16px;text-decoration:none;color:#fff;display:flex;flex-direction:column;
+  border:1.5px solid;transition:transform .15s, box-shadow .15s}
+.card:hover{transform:translateY(-3px)}
+.card .h{display:flex;align-items:center;gap:14px}
+.badge{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.card strong{font-size:26px;display:block;line-height:1.05}
+.card em{font-style:normal;opacity:.8;font-size:16px}
+.card p{text-align:center;margin:12px 0 10px;font-size:17px}
+.card .btn{align-self:center;white-space:nowrap;padding:8px 20px;border-radius:999px;font-weight:600;font-size:16px}
+.gpt{border-color:#2fe0c0;background:linear-gradient(160deg,#0f5a57,#0a2f3e);box-shadow:0 0 24px rgba(47,224,192,.25)}
+.gpt .badge{background:#0b1f24;border:2px solid #2fe0c0}
+.gpt .btn{background:#13806f;border:1px solid #3ff0cf}
+.cla{border-color:#ffab4a;background:linear-gradient(160deg,#8a4512,#3a1f12);box-shadow:0 0 24px rgba(255,150,60,.3)}
+.cla .badge{background:#e2672f}
+.cla .btn{background:#d0701f;border:1px solid #ffc070}
+.gem{border-color:#6f8dff;background:linear-gradient(160deg,#1f3b9c,#0d1d56);box-shadow:0 0 24px rgba(100,130,255,.3)}
+.gem .badge{background:transparent;font-size:52px;color:#8fb0ff;text-shadow:0 0 18px #5b7dff}
+.gem .btn{background:#1d5be0;border:1px solid #7da2ff}
+
+/* app tiles */
+.apps{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:16px 0}
+.app{background:linear-gradient(180deg,#132d63,#0a1c45);border:1px solid var(--line);border-radius:12px;
+  text-decoration:none;color:#fff;text-align:center;padding:10px 4px 8px;font-size:13px;min-height:88px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.app:hover{outline:2px solid #4b9fff}
+.app .ic{width:40px;height:40px;border-radius:11px;font-size:19px}
+
+/* search */
+.search{display:flex;align-items:center;gap:10px;border:1.5px solid #4f8fe8;border-radius:999px;
+  background:rgba(4,16,44,.85);padding:6px 8px 6px 20px;box-shadow:0 0 22px rgba(60,140,255,.25)}
+.search input{flex:1;min-width:0;background:none;border:0;color:#fff;font-size:17px;padding:10px 0;outline:none}
+.search select{background:#0b1f4a;color:#fff;border:1px solid #4f8fe8;border-radius:999px;padding:8px 12px;font-size:15px}
+.search button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer}
+
+/* right column */
+.right{display:flex;flex-direction:column;gap:14px;align-self:start}
+.right .panel{padding:12px 14px}
+.right h3{margin:0 0 8px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;
+  padding-bottom:8px;border-bottom:1px solid rgba(120,160,255,.18)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.todo li span{flex:1}
+.todo li.done span{text-decoration:line-through;opacity:.55}
+.todo li time{color:var(--muted);font-size:14px}
+.todo li button{background:none;border:0;color:#7f97c8;cursor:pointer;font-size:15px}
+.todo input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+.add{display:flex;gap:6px;margin-top:6px}
+.add input{background:#06173d;border:1px solid var(--line);color:#fff;border-radius:8px;padding:7px 8px;font-size:14px;min-width:0}
+.add input:first-child{flex:1}
+.add input[type=time]{width:92px}
+.pill{display:block;text-align:center;margin:10px auto 2px;background:linear-gradient(180deg,#1f78ff,#0c4fd0);
+  color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:14.5px;border:1px solid #6aa8ff;cursor:pointer}
+.right p{margin:4px 0;color:#d5e2ff;font-size:14px}
+.note{color:var(--muted);font-size:12.5px}
+
+/* tagline */
+.tagline{text-align:right;font-size:16px;line-height:1.35;color:#fff;padding:12px 6px 0 30px;
+  border-top:3px solid var(--gold);border-top-left-radius:60% 40px;text-shadow:0 1px 8px #000}
+.tagline b{color:var(--gold);font-weight:400;letter-spacing:2px}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:2;display:flex;align-items:center;gap:14px;
+  padding:0 18px;background:linear-gradient(180deg,rgba(6,18,48,.9),rgba(3,10,30,.97));border-top:1px solid var(--line)}
+.dock .start{width:72px;height:48px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;
+  background:#0b1f4a;color:#cfe0ff;font-size:22px;text-decoration:none}
+.dock .items{flex:1;display:flex;justify-content:center;gap:14px}
+.dock a.d{position:relative;text-decoration:none}
+.dock a.d .ic{width:42px;height:42px;border-radius:12px;font-size:20px}
+.dock a.d::after{content:"";position:absolute;left:8px;right:8px;bottom:-7px;height:3px;border-radius:2px;background:transparent}
+.dock a.d:hover::after{background:#3f9bff}
+
+@media (max-height:860px){.tagline{display:none}}
+@media (max-width:1250px){
+  .wrap{grid-template-columns:200px 1fr}
+  .right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .right .panel{flex:1 1 260px}
+  .apps{grid-template-columns:repeat(5,1fr)}
+}
+@media (max-width:800px){
+  .wrap{grid-template-columns:1fr}.side{display:none}.ai{grid-template-columns:1fr}
+  .dock .items a:nth-child(n+7){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <header class="top">
+    <div class="logo">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true" id="ring"></svg>
+      <div><b>Jean OS <span>2.0</span></b><small>AI Workstation – European Edition</small></div>
+    </div>
+    <div class="status">
+      <span id="net" title="Conexiune"><svg viewBox="0 0 24 24"><path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM4.2 12.4a11 11 0 0 1 15.6 0l-1.6 1.6a8.7 8.7 0 0 0-12.4 0zM1 9.2a15.6 15.6 0 0 1 22 0l-1.6 1.6a13.3 13.3 0 0 0-18.8 0zM7.4 15.6a6.5 6.5 0 0 1 9.2 0L15 17.2a4.2 4.2 0 0 0-6 0z"/></svg></span>
+      <span id="batt" title="Baterie"></span>
+      <div class="clock"><b id="time">--:--</b><small id="date"></small></div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="side panel">
+    <a class="on" href="#"><span class="ic" style="background:#1f6fe8">⌂</span>Acasă</a>
+    <a href="#ai"><span class="ic" style="background:#3a55d6">✦</span>Asistenți AI</a>
+    <a href="https://www.qwant.com/"><span class="ic" style="background:#1d7fd6">◍</span>Browser</a>
+    <a href="https://mail.google.com/"><span class="ic" style="background:#d93b30">M</span>Email (Gmail)</a>
+    <a href="https://web.whatsapp.com/"><span class="ic" style="background:#25a55a">✆</span>WhatsApp Web</a>
+    <a href="file:///home/jean/Downloads/"><span class="ic" style="background:#e9a23b">▤</span>Fișiere</a>
+    <a href="https://www.office.com/"><span class="ic" style="background:#d4502a">O</span>Office</a>
+    <a href="https://drive.google.com/"><span class="ic" style="background:#2f8ae0">☁</span>Cloud (Drive)</a>
+    <a href="https://onedrive.live.com/"><span class="ic" style="background:#1b6fc8">☁</span>OneDrive</a>
+    <a href="vivaldi://extensions"><span class="ic" style="background:#7b4fd6">✚</span>Extensii</a>
+    <a href="file:///usr/share/doc/jean-os/"><span class="ic" style="background:#5d6f94">?</span>Ajutor &amp; Ghid</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+    <section class="hero">
+      <h1>Jean OS <span>2.0</span></h1>
+      <div class="sub">AI Workstation – European Edition</div>
+      <div class="tags">ChatGPT<i>•</i>Claude<i>•</i>Gemini<i>•</i>Productivitate<i>•</i>Comunicare</div>
+    </section>
+
+    <section class="ai" id="ai">
+      <a class="card gpt" href="https://chatgpt.com/">
+        <div class="h"><span class="badge">◎</span><div><strong>ChatGPT</strong><em>OpenAI</em></div></div>
+        <p>AI principal</p><span class="btn">Deschide ChatGPT ›</span>
+      </a>
+      <a class="card cla" href="https://claude.ai/">
+        <div class="h"><span class="badge">✳</span><div><strong>Claude</strong><em>Anthropic</em></div></div>
+        <p>AI principal</p><span class="btn">Deschide Claude ›</span>
+      </a>
+      <a class="card gem" href="https://gemini.google.com/">
+        <div class="h"><span class="badge">✦</span><div><strong>Gemini</strong><em>Google</em></div></div>
+        <p>AI principal</p><span class="btn">Deschide Gemini ›</span>
+      </a>
+    </section>
+
+    <section class="apps">
+      <a class="app" href="https://mail.google.com/"><span class="ic" style="background:#d93b30">M</span>Gmail</a>
+      <a class="app" href="https://web.whatsapp.com/"><span class="ic" style="background:#25a55a">✆</span>WhatsApp Web</a>
+      <a class="app" href="https://drive.google.com/"><span class="ic" style="background:#2f8ae0">▲</span>Google Drive</a>
+      <a class="app" href="https://www.office.com/"><span class="ic" style="background:#d4502a">O</span>Office 365</a>
+      <a class="app" href="https://teams.microsoft.com/"><span class="ic" style="background:#5b5fc7">T</span>Teams</a>
+      <a class="app" href="https://www.youtube.com/"><span class="ic" style="background:#e62117">▶</span>YouTube</a>
+      <a class="app" href="https://calendar.google.com/"><span class="ic" style="background:#2b7de9" id="calday">31</span>Calendar</a>
+      <a class="app" href="https://www.google.com/maps"><span class="ic" style="background:#2ea05a">⌖</span>Maps</a>
+      <a class="app" href="https://www.qwant.com/"><span class="ic" style="background:#7a55d8">Q</span>Qwant</a>
+    </section>
+
+    <form class="search" id="search">
+      <span aria-hidden="true" style="font-size:20px">⌕</span>
+      <input id="q" name="q" placeholder="Caută pe web sau scrie o adresă…" aria-label="Căutare" autofocus>
+      <select id="engine" aria-label="Motor de căutare">
+        <option value="https://www.qwant.com/?q=">Qwant</option>
+        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+        <option value="https://www.google.com/search?q=">Google</option>
+        <option value="https://www.ecosia.org/search?q=">Ecosia</option>
+      </select>
+      <button>Caută</button>
+    </form>
+  </main>
+
+  <!-- RIGHT COLUMN -->
+  <aside class="right">
+    <div class="panel">
+      <h3>🗓 Agenda de lucru</h3>
+      <ul class="todo" id="todo"></ul>
+      <form class="add" id="addf">
+        <input id="tt" placeholder="Sarcină nouă…" aria-label="Sarcină nouă">
+        <input id="th" type="time" aria-label="Ora">
+      </form>
+      <a class="pill" href="https://calendar.google.com/">Vezi agenda completă</a>
+    </div>
+
+    <div class="panel">
+      <h3>⤓ Descărcări</h3>
+      <p>Fișierele descărcate se salvează în <b>Downloads</b>.</p>
+      <a class="pill" href="file:///home/jean/Downloads/">Deschide dosarul Descărcări</a>
+    </div>
+
+    <div class="panel">
+      <h3>💡 Sfat pentru 4 GB RAM</h3>
+      <p>Folosește câte un asistent AI odată.</p>
+      <p class="note">Atenție: datele salvate pe stick nu sunt criptate — nu păstra parole sau sesiuni importante pe el.</p>
+    </div>
+    <div class="tagline"><b>★ ★ ★</b><br>Un sistem european pentru munca inteligentă, productivitate și libertate online.</div>
+  </aside>
+</div>
+
+
+<!-- DOCK -->
+<nav class="dock">
+  <a class="start" href="#" title="Acasă">▦</a>
+  <div class="items">
+    <a class="d" href="https://chatgpt.com/" title="ChatGPT"><span class="ic" style="background:#0f5a57;border:1px solid #2fe0c0">◎</span></a>
+    <a class="d" href="https://claude.ai/" title="Claude"><span class="ic" style="background:#e2672f">✳</span></a>
+    <a class="d" href="https://gemini.google.com/" title="Gemini"><span class="ic" style="background:#1f3b9c;color:#9db8ff">✦</span></a>
+    <a class="d" href="https://mail.google.com/" title="Gmail"><span class="ic" style="background:#d93b30">M</span></a>
+    <a class="d" href="https://web.whatsapp.com/" title="WhatsApp Web"><span class="ic" style="background:#25a55a">✆</span></a>
+    <a class="d" href="https://drive.google.com/" title="Google Drive"><span class="ic" style="background:#2f8ae0">▲</span></a>
+    <a class="d" href="https://www.office.com/" title="Office 365"><span class="ic" style="background:#d4502a">O</span></a>
+    <a class="d" href="https://teams.microsoft.com/" title="Teams"><span class="ic" style="background:#5b5fc7">T</span></a>
+    <a class="d" href="https://www.youtube.com/" title="YouTube"><span class="ic" style="background:#e62117">▶</span></a>
+    <a class="d" href="file:///home/jean/Downloads/" title="Descărcări"><span class="ic" style="background:#e9a23b">▤</span></a>
+  </div>
+</nav>
+
+<script>
+// ring of 12 stars
+(function(){
+  const s=document.getElementById('ring');let h='';
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=50+38*Math.sin(a),y=50-38*Math.cos(a);
+    h+=`<text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" fill="#ffd21f">★</text>`;}
+  s.innerHTML=h;
+})();
+
+// clock & date
+const zile=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
+const luni=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Noi','Dec'];
+function tick(){const d=new Date();
+  document.getElementById('time').textContent=d.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('date').textContent=`${zile[d.getDay()]}, ${d.getDate()} ${luni[d.getMonth()]} ${d.getFullYear()}`;
+  document.getElementById('calday').textContent=d.getDate();}
+tick();setInterval(tick,10000);
+
+// battery (if the browser exposes it)
+if(navigator.getBattery){navigator.getBattery().then(b=>{const u=()=>{
+  document.getElementById('batt').innerHTML=`${b.charging?'⚡':'🔋'} ${Math.round(b.level*100)}%`;};
+  u();b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);}).catch(()=>{});}
+
+// online status
+function net(){document.getElementById('net').style.opacity=navigator.onLine?1:.35;}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+// search: URL or query
+document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();
+  const q=document.getElementById('q').value.trim();if(!q)return;
+  const url=/^(https?:\/\/|file:\/\/)/i.test(q)?q:(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)?'https://'+q:null);
+  location.href=url||document.getElementById('engine').value+encodeURIComponent(q);});
+
+// agenda (saved in this browser)
+const KEY='jeanos.todo';
+let todo;try{todo=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(todo))todo=[{t:'Analiză proiect',h:'11:00'},{t:'Întâlnire Teams',h:'14:00'},{t:'Raport săptămânal',h:'16:30'}];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(todo))}catch(e){}}
+function render(){const ul=document.getElementById('todo');ul.innerHTML='';
+  todo.slice().sort((a,b)=>(a.h||'99').localeCompare(b.h||'99')).forEach(it=>{
+    const li=document.createElement('li');if(it.d)li.className='done';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.d;
+    cb.onchange=()=>{it.d=cb.checked;save();render();};
+    const sp=document.createElement('span');sp.textContent=it.t;
+    const tm=document.createElement('time');tm.textContent=it.h||'';
+    const x=document.createElement('button');x.textContent='✕';x.title='Șterge';
+    x.onclick=()=>{todo.splice(todo.indexOf(it),1);save();render();};
+    li.append(cb,sp,tm,x);ul.append(li);});}
+document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();
+  const t=document.getElementById('tt').value.trim();if(!t)return;
+  todo.push({t,h:document.getElementById('th').value});save();render();e.target.reset();});
+document.getElementById('th').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addf').requestSubmit();});
+render();
+</script>
+</body>
+</html>
