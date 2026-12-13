@@ -1,0 +1,4 @@
+# Jean OS low-memory profile for 4 GB laptops
+ALGO=lz4
+PERCENT=50
+PRIORITY=100
