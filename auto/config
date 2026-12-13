@@ -8,5 +8,6 @@ lb config \
   --debian-installer false \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
+  --linux-packages none \
   --bootappend-live "boot=live components persistence username=jean hostname=jean-os locales=ro_RO.UTF-8 keyboard-layouts=ro"
 chmod +x config/hooks/live/0999-install-vivaldi.hook.chroot
