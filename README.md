@@ -23,7 +23,7 @@ XFCE and zram reduce memory pressure. Avoid opening all AI services at once. A S
 Jean OS is Linux and does not provide complete Windows 11 application compatibility. Wine/Bottles may run selected apps only. For Windows-only software, retain Windows or use a properly licensed Windows VM with adequate resources.
 
 ## Local build
-On Debian/Ubuntu x86-64 install `live-build debootstrap squashfs-tools xorriso curl ca-certificates`, then run `sudo lb clean --purge`, `sudo lb config` and `sudo lb build`. Expected output: `live-image-amd64.hybrid.iso`.
+On Debian/Ubuntu x86-64 install `live-build debootstrap squashfs-tools xorriso curl ca-certificates`, then run `sudo lb clean --purge`, `sudo sh auto/config` and `sudo lb build`. The explicit `sh auto/config` call selects the Debian 13 (Trixie) profile. Expected output: `live-image-amd64.hybrid.iso`.
 
 ## Troubleshooting
 Try the UEFI USB entry. If Secure Boot blocks startup, test with Secure Boot temporarily disabled. If Wi-Fi is missing, use Ethernet/USB tethering and identify the wireless chipset before adding firmware. Always test Live mode before changing the internal disk.
