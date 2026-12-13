@@ -1,0 +1,29 @@
+# Jean OS — ASUS X541U Edition
+
+Build profile tailored to the ASUS X541U laptop: Intel Core i3-5005U (x86-64), 4 GB RAM and 500 GB HDD.
+
+This is a 64-bit Debian Live USB source project, not a compiled or hardware-tested ISO. It uses Debian 13 (Trixie), XFCE, Vivaldi, zram and a Jean OS start page with ChatGPT, Claude and Gemini as equal primary AI services.
+
+## Build
+GitHub Actions workflow: **Build Jean OS ASUS X541U ISO**. Run it from Actions. The expected artifact is `jean-os-asus-x541u-iso`, containing `live-image-amd64.hybrid.iso`.
+
+## USB
+Use a USB drive of at least 16 GB (32 GB recommended for persistence). Writing the ISO erases the selected USB drive. Boot from the ASUS one-time Boot Menu and test the Live session first. This project does not install to or format the internal disk.
+
+## Persistence and security
+Optional persistence uses an ext4 partition labelled `persistence` with `persistence.conf` containing `/home`. It is not encrypted by default; saved sessions and files may be readable by someone with physical access. Do not store sensitive data on an unencrypted USB.
+
+## Browser and apps
+The start page links to ChatGPT, Claude, Gemini, Gmail, WhatsApp Web, Microsoft 365, Teams, Google Drive, Calendar, YouTube and Qwant. Each service needs its own login. The AI services remain separate web apps and accounts. Vivaldi supports many extensions, but Chrome-only sites/extensions are not guaranteed.
+
+## 4 GB RAM profile
+XFCE and zram reduce memory pressure. Avoid opening all AI services at once. A SATA SSD upgrade is recommended for faster boot and startup.
+
+## Windows compatibility
+Jean OS is Linux and does not provide complete Windows 11 application compatibility. Wine/Bottles may run selected apps only. For Windows-only software, retain Windows or use a properly licensed Windows VM with adequate resources.
+
+## Local build
+On Debian/Ubuntu x86-64 install `live-build debootstrap squashfs-tools xorriso curl ca-certificates`, then run `sudo lb clean --purge`, `sudo lb config` and `sudo lb build`. Expected output: `live-image-amd64.hybrid.iso`.
+
+## Troubleshooting
+Try the UEFI USB entry. If Secure Boot blocks startup, test with Secure Boot temporarily disabled. If Wi-Fi is missing, use Ethernet/USB tethering and identify the wireless chipset before adding firmware. Always test Live mode before changing the internal disk.
