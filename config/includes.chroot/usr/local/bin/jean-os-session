@@ -1,5 +1,10 @@
 #!/bin/sh
 # Jean OS kiosk session: no desktop, no panel - only the start page.
+exec >"$HOME/.jean-os-session.log" 2>&1
 setxkbmap ro 2>/dev/null || true
 xsetroot -solid "#030b22" 2>/dev/null || true
+xset s off 2>/dev/null || true
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-run-session >/dev/null; then
+  exec dbus-run-session -- openbox --startup /usr/local/bin/jean-os-autostart
+fi
 exec openbox --startup /usr/local/bin/jean-os-autostart

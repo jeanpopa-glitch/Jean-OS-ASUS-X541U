@@ -30,8 +30,9 @@ Try the UEFI USB entry. If Secure Boot blocks startup, test with Secure Boot tem
 
 ## Kiosk mode (start page = the whole OS)
 
-After boot, LightDM logs in automatically to the `jean-os` session
-(`/usr/local/bin/jean-os-session`). There is no desktop, panel or icons:
+After boot, tty1 logs in automatically as `jean` (systemd getty override) and
+`~/.bash_profile` runs `startx /usr/local/bin/jean-os-session`. No display manager.
+Logs: `~/.jean-os-x.log` and `~/.jean-os-session.log`. There is no desktop, panel or icons:
 Openbox runs only the Jean OS start page, full screen, in Vivaldi app mode.
 Every web service opens in its own maximized window above the start page;
 closing it returns to the start page. If the start page itself is closed,

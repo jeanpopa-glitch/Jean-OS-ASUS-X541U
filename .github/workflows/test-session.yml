@@ -43,7 +43,7 @@ jobs:
             sleep 45
             echo "== windows"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
             echo "== processes"; ps -eo pid,user,args | grep -Ei "openbox|vivaldi|jean-os" | grep -v grep | cut -c1-200 || true
-            echo "== session log"; tail -n 80 /build/session.log || true
+            echo "== session log"; tail -n 40 $C/home/jean/.jean-os-session.log /build/session.log || true; echo "== autologin"; cat $C/etc/systemd/system/getty@tty1.service.d/*.conf; ls -la $C/home/jean/.bash_profile; chroot $C sh -c "command -v startx agetty"
             sleep 30; xwd -root -display :99 | convert xwd:- -resize 800x -quality 45 jpg:/build/screen.jpg
             echo "== screenshot base64"; base64 -w 900 /build/screen.jpg; echo "== end"
           '

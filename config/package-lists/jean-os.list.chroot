@@ -2,8 +2,6 @@ live-boot
 live-config
 live-config-systemd
 xfce4-terminal
-lightdm
-lightdm-gtk-greeter
 network-manager
 wpasupplicant
 wireless-tools
@@ -52,3 +50,5 @@ plymouth-themes
 python3
 ffmpeg
 nodejs
+xinit
+dbus-x11
