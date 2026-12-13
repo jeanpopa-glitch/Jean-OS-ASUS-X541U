@@ -107,12 +107,13 @@ main{min-width:0}
 .search button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer}
 
 /* right column */
-.right{display:flex;flex-direction:column;gap:14px;align-self:start}
+.right{display:flex;flex-direction:column;gap:10px;align-self:start}
 .right .panel{padding:12px 14px}
 .right h3{margin:0 0 8px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;
   padding-bottom:8px;border-bottom:1px solid rgba(120,160,255,.18)}
 .todo{list-style:none;margin:0;padding:0}
-.todo li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.todo li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px}
+.todo li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .todo li span{flex:1}
 .todo li.done span{text-decoration:line-through;opacity:.55}
 .todo li time{color:var(--muted);font-size:14px}
@@ -126,6 +127,10 @@ main{min-width:0}
   color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:14.5px;border:1px solid #6aa8ff;cursor:pointer}
 .right p{margin:4px 0;color:#d5e2ff;font-size:14px}
 .note{color:var(--muted);font-size:12.5px}
+.keys{list-style:none;margin:0 0 6px;padding:0}
+.keys li{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:14px;color:#d5e2ff}
+.keys kbd{min-width:98px;text-align:center;background:#0b2560;border:1px solid #4f8fe8;border-radius:6px;padding:2px 6px;
+  font:600 12.5px "Noto Sans Mono","DejaVu Sans Mono",monospace;color:#fff}
 
 /* tagline */
 .tagline{text-align:right;font-size:16px;line-height:1.35;color:#fff;padding:12px 6px 0 30px;
@@ -249,14 +254,18 @@ main{min-width:0}
 
     <div class="panel">
       <h3>⤓ Descărcări</h3>
-      <p>Fișierele descărcate se salvează în <b>Downloads</b>.</p>
       <a class="pill" href="file:///home/jean/Downloads/">Deschide dosarul Descărcări</a>
     </div>
 
     <div class="panel">
-      <h3>💡 Sfat pentru 4 GB RAM</h3>
-      <p>Folosește câte un asistent AI odată.</p>
-      <p class="note">Atenție: datele salvate pe stick nu sunt criptate — nu păstra parole sau sesiuni importante pe el.</p>
+      <h3>⌨ Comenzi rapide</h3>
+      <ul class="keys">
+        <li><kbd>Ctrl+Alt+W</kbd>Conectare Wi-Fi</li>
+        <li><kbd>Ctrl+Alt+H</kbd>Înapoi acasă</li>
+        <li><kbd>Alt+F4</kbd>Închide aplicația</li>
+        <li><kbd>Ctrl+Alt+Del</kbd>Oprire / Repornire</li>
+      </ul>
+      <p class="note">Datele salvate pe stick nu sunt criptate.</p>
     </div>
     <div class="tagline"><b>★ ★ ★</b><br>Un sistem european pentru munca inteligentă, productivitate și libertate online.</div>
   </aside>
@@ -333,6 +342,9 @@ document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault()
   todo.push({t,h:document.getElementById('th').value});save();render();e.target.reset();});
 document.getElementById('th').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addf').requestSubmit();});
 render();
+
+// Web services open in their own window above the start page.
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
 </script>
 </body>
 </html>

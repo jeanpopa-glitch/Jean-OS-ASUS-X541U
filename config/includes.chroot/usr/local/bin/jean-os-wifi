@@ -1,0 +1,2 @@
+#!/bin/sh
+exec xfce4-terminal --title="Wi-Fi" --geometry=90x28 -x nmtui-connect

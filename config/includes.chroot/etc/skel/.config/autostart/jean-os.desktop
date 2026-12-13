@@ -1,5 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Jean OS Start Page
-Exec=sh -c 'sleep 7; vivaldi-stable --new-window file:///usr/share/jean-os/start.html'
-X-GNOME-Autostart-enabled=true

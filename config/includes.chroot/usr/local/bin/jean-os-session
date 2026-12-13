@@ -1,0 +1,5 @@
+#!/bin/sh
+# Jean OS kiosk session: no desktop, no panel - only the start page.
+setxkbmap ro 2>/dev/null || true
+xsetroot -solid "#030b22" 2>/dev/null || true
+exec openbox --startup /usr/local/bin/jean-os-autostart

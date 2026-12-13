@@ -27,3 +27,22 @@ On Debian/Ubuntu x86-64 install `live-build debootstrap squashfs-tools xorriso c
 
 ## Troubleshooting
 Try the UEFI USB entry. If Secure Boot blocks startup, test with Secure Boot temporarily disabled. If Wi-Fi is missing, use Ethernet/USB tethering and identify the wireless chipset before adding firmware. Always test Live mode before changing the internal disk.
+
+## Kiosk mode (start page = the whole OS)
+
+After boot, LightDM logs in automatically to the `jean-os` session
+(`/usr/local/bin/jean-os-session`). There is no desktop, panel or icons:
+Openbox runs only the Jean OS start page, full screen, in Vivaldi app mode.
+Every web service opens in its own maximized window above the start page;
+closing it returns to the start page. If the start page itself is closed,
+it reopens automatically.
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+Alt+W | Wi-Fi (nmtui) |
+| Ctrl+Alt+H or Super+D | Back to the start page |
+| Alt+F4 | Close the current window |
+| Alt+Tab | Switch windows |
+| Ctrl+Alt+Del / power key | Shut down / restart |
+| Ctrl+Alt+T | Terminal |
+| Ctrl+Alt+F | File manager |

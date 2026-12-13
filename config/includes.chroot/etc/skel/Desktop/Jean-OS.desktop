@@ -1,9 +1,0 @@
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Jean OS — Acasă
-Comment=Deschide centrul de lucru Jean OS
-Exec=vivaldi-stable --new-window file:///usr/share/jean-os/start.html
-Icon=web-browser
-Terminal=false
-Categories=Network;WebBrowser;

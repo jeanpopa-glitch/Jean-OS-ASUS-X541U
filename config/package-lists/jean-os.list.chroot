@@ -1,16 +1,13 @@
 live-boot
 live-config
 live-config-systemd
-xfce4
 xfce4-terminal
 lightdm
 lightdm-gtk-greeter
 network-manager
-network-manager-gnome
 wpasupplicant
 wireless-tools
 bluez
-blueman
 pipewire
 pipewire-audio
 wireplumber
@@ -45,3 +42,10 @@ firmware-misc-nonfree
 firmware-atheros
 firmware-sof-signed
 intel-microcode
+openbox
+xdotool
+x11-xserver-utils
+x11-xkb-utils
+zenity
+plymouth
+plymouth-themes

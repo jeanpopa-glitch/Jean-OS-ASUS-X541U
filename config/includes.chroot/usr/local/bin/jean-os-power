@@ -1,0 +1,8 @@
+#!/bin/sh
+CHOICE=$(zenity --list --title="Jean OS" --text="Ce vrei să faci?" \
+  --column="Acțiune" "Oprește laptopul" "Repornește" "Anulează" \
+  --hide-header --width=320 --height=230 2>/dev/null)
+case "$CHOICE" in
+  "Oprește laptopul") systemctl poweroff ;;
+  "Repornește") systemctl reboot ;;
+esac

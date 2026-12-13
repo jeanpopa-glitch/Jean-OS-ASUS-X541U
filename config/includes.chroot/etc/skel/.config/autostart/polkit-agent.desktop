@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=PolicyKit Authentication Agent
-Comment=Authorization prompts for desktop administration
-Exec=/usr/bin/lxqt-policykit-agent
-OnlyShowIn=XFCE;
-X-GNOME-Autostart-enabled=true
