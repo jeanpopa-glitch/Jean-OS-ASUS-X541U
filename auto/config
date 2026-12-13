@@ -8,7 +8,6 @@ lb config noauto \
   --debian-installer none \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
-  --linux-packages none \
   --initsystem systemd \
   --iso-volume "JEAN_OS" \
   --iso-application "Jean OS ASUS X541U" \
