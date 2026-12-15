@@ -41,9 +41,16 @@ jobs:
             echo "== bins"; ls -la $C/usr/local/bin; chroot $C sh -c "command -v vivaldi-stable openbox xdotool zenity xsetroot setxkbmap"
             chroot $C su - jean -c "DISPLAY=:99 /usr/local/bin/jean-os-session" >/build/session.log 2>&1 &
             sleep 45
+            echo "== fallback test (Chromium)"
+            Xvfb :98 -screen 0 1366x768x24 -nolisten tcp & sleep 3
+            chroot $C useradd -m -s /bin/bash test2 || true
+            chroot $C su - test2 -c "DISPLAY=:98 JEANOS_SKIP_VIVALDI=1 /usr/local/bin/jean-os-session" >/build/session2.log 2>&1 &
+            sleep 70
+            echo "== windows2"; chroot $C su - test2 -c "DISPLAY=:98 xdotool search --onlyvisible --name . getwindowname %@" || true
+            echo "== log2"; cat $C/home/test2/.jean-os-session.log | grep "^\[" || true
             echo "== windows"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
             echo "== processes"; ps -eo pid,user,args | grep -Ei "openbox|vivaldi|jean-os" | grep -v grep | cut -c1-200 || true
-            echo "== session log"; tail -n 40 $C/home/jean/.jean-os-session.log /build/session.log || true; echo "== autologin"; cat $C/etc/systemd/system/getty@tty1.service.d/*.conf; ls -la $C/home/jean/.bash_profile; chroot $C sh -c "command -v startx agetty"
+            echo "== session log"; grep "^\[" $C/home/jean/.jean-os-session.log; tail -n 15 $C/home/jean/.jean-os-session.log /build/session.log || true; echo "== autologin"; cat $C/etc/systemd/system/getty@tty1.service.d/*.conf; ls -la $C/home/jean/.bash_profile; chroot $C sh -c "command -v startx agetty"
             sleep 60; xwd -root -display :99 | convert xwd:- -resize 800x -quality 45 jpg:/build/screen.jpg
             echo "== screenshot base64"; base64 -w 900 /build/screen.jpg; echo "== end"
           '

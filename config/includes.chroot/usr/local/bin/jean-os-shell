@@ -1,6 +1,6 @@
 #!/bin/sh
-# Keeps the Jean OS start page running full screen; reopens it if it is closed.
+# Keeps the start page running; reopens it whenever it is closed.
 while true; do
-  /usr/local/bin/jean-os-home --wait
+  /usr/local/bin/jean-os-launch
   sleep 1
 done

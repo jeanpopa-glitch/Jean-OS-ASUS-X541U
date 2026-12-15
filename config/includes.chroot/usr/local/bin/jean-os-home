@@ -1,15 +1,6 @@
 #!/bin/sh
-# Bring the start page to the front, or open it if it is not running.
+# Bring the start page to the front (hotkey Ctrl+Alt+H).
 WIN=$(xdotool search --name '^Jean OS 2\.0' 2>/dev/null | head -n1)
-if [ -n "$WIN" ]; then
-  xdotool windowactivate "$WIN"
-  [ "$1" = "--wait" ] && while xdotool search --name '^Jean OS 2\.0' >/dev/null 2>&1; do sleep 2; done
-  exit 0
-fi
-exec vivaldi-stable \
-  --app=file:///usr/share/jean-os/start.html \
-  --start-fullscreen \
-  --no-first-run \
-  --no-default-browser-check \
-  --disable-session-crashed-bubble \
-  --password-store=basic
+[ -n "$WIN" ] && exec xdotool windowactivate "$WIN"
+# Not running: the jean-os-shell loop reopens it.
+exit 0
