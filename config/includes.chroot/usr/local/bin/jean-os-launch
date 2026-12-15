@@ -3,7 +3,7 @@
 # Returns when the start page window closes, or 1 if no browser could show it.
 LOG="$HOME/.jean-os-session.log"
 URL="http://127.0.0.1:7777/start.html"
-FLAGS="--start-fullscreen --no-first-run --no-default-browser-check --disable-session-crashed-bubble --noerrdialogs --password-store=basic --disable-features=Translate --check-for-update-interval=31536000"
+FLAGS="--no-first-run --no-default-browser-check --disable-session-crashed-bubble --noerrdialogs --password-store=basic --disable-features=Translate --check-for-update-interval=31536000"
 log(){ echo "[$(date +%T)] $*" >>"$LOG"; }
 win(){ xdotool search --name '^Jean OS 2\.0.*Proiecte$' 2>/dev/null | head -n1; }
 
@@ -20,6 +20,8 @@ try(){ # $1 = name, $2 = seconds to wait, rest = command
   while [ $i -lt "$secs" ]; do
     if [ -n "$(win)" ]; then
       log "$name: start page is on screen"
+      # Only the start page goes full screen; normal browser windows keep tabs.
+      wmctrl -i -r "$(win)" -b add,fullscreen 2>/dev/null || xdotool windowstate --add FULLSCREEN "$(win)" 2>/dev/null
       while [ -n "$(win)" ]; do sleep 2; done
       log "$name: start page closed"
       return 0
