@@ -47,7 +47,7 @@ jobs:
             chroot $C su - test2 -c "DISPLAY=:98 JEANOS_SKIP_VIVALDI=1 /usr/local/bin/jean-os-session" >/build/session2.log 2>&1 &
             sleep 70
             echo "== windows2"; chroot $C su - test2 -c "DISPLAY=:98 xdotool search --onlyvisible --name . getwindowname %@" || true
-            echo "== log2"; cat $C/home/test2/.jean-os-session.log | grep "^\[" || true
+            echo "== log2"; grep -v portal $C/home/test2/.jean-os-session.log | tail -n 60 || true; chroot $C sh -c "ls -la /usr/bin/chromium; head -c 300 /usr/bin/chromium"
             echo "== windows"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
             echo "== processes"; ps -eo pid,user,args | grep -Ei "openbox|vivaldi|jean-os" | grep -v grep | cut -c1-200 || true
             echo "== session log"; grep "^\[" $C/home/jean/.jean-os-session.log; tail -n 15 $C/home/jean/.jean-os-session.log /build/session.log || true; echo "== autologin"; cat $C/etc/systemd/system/getty@tty1.service.d/*.conf; ls -la $C/home/jean/.bash_profile; chroot $C sh -c "command -v startx agetty"
