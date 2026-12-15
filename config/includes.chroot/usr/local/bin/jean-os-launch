@@ -1,11 +1,11 @@
 #!/bin/sh
-# Start the Jean OS start page full screen (kiosk), with fallbacks.
+# Start the Jean OS start page full screen (Chromium app window), with fallbacks.
 # Returns when the start page window closes, or 1 if no browser could show it.
 LOG="$HOME/.jean-os-session.log"
-URL="file:///usr/share/jean-os/start.html"
-FLAGS="--kiosk --no-first-run --no-default-browser-check --disable-session-crashed-bubble --noerrdialogs --password-store=basic --disable-features=Translate --check-for-update-interval=31536000"
+URL="http://127.0.0.1:7777/start.html"
+FLAGS="--start-fullscreen --no-first-run --no-default-browser-check --disable-session-crashed-bubble --noerrdialogs --password-store=basic --disable-features=Translate --check-for-update-interval=31536000"
 log(){ echo "[$(date +%T)] $*" >>"$LOG"; }
-win(){ xdotool search --name '^Jean OS 2\.0' 2>/dev/null | head -n1; }
+win(){ xdotool search --name '^Jean OS 2\.0.*Proiecte$' 2>/dev/null | head -n1; }
 
 # "Loading" message until the page is on screen.
 ( i=0; while [ -z "$(win)" ] && [ $i -lt 150 ]; do echo "# Jean OS se încarcă…"; sleep 1; i=$((i+1)); done; echo 100 ) |
@@ -29,16 +29,16 @@ try(){ # $1 = name, $2 = seconds to wait, rest = command
   done
   log "$name: no page after ${secs}s, stopping it"
   kill $pid 2>/dev/null; sleep 2; kill -9 $pid 2>/dev/null
-  pkill -f -- "--kiosk $URL" 2>/dev/null
+  pkill -f -- "--app=$URL" 2>/dev/null
   return 1
 }
 
+# Wait for the local page server.
+i=0; until python3 -c 'import socket;socket.create_connection(("127.0.0.1",7777),1)' 2>/dev/null || [ $i -ge 20 ]; do sleep 0.5; i=$((i+1)); done
+
 [ -n "$(win)" ] && { while [ -n "$(win)" ]; do sleep 2; done; exit 0; }
-if [ -z "$JEANOS_SKIP_VIVALDI" ]; then
-  try vivaldi 75 vivaldi-stable $FLAGS "$URL" && exit 0
-fi
-try chromium 60 chromium $FLAGS "$URL" && exit 0
-try chromium-nogpu 60 chromium $FLAGS --disable-gpu "$URL" && exit 0
+try chromium 75 chromium $FLAGS --app="$URL" && exit 0
+try chromium-nogpu 60 chromium $FLAGS --disable-gpu --app="$URL" && exit 0
 
 log "no browser could show the start page"
 xfce4-terminal --maximize --title="Jean OS - eroare" -x sh -c \

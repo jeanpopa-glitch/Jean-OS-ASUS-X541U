@@ -1,7 +1,0 @@
-#!/bin/sh
-set -e
-
-# Install Vivaldi after the base system and its CA certificates are configured.
-apt-get install -y /opt/jean-os/packages/vivaldi-stable_amd64.deb
-rm -f /opt/jean-os/packages/vivaldi-stable_amd64.deb
-rmdir --ignore-fail-on-non-empty /opt/jean-os/packages /opt/jean-os 2>/dev/null || true

@@ -14,14 +14,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Download Vivaldi and yt-dlp
+      - name: Download yt-dlp
         run: |
-          mkdir -p config/includes.chroot/opt/jean-os/packages config/includes.chroot/usr/local/bin
-          curl -fL --retry 3 https://downloads.vivaldi.com/stable/vivaldi-stable_amd64.deb \
-            -o config/includes.chroot/opt/jean-os/packages/vivaldi-stable_amd64.deb
+          mkdir -p config/includes.chroot/usr/local/bin
           curl -fL --retry 3 https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
             -o config/includes.chroot/usr/local/bin/yt-dlp
           chmod +x config/includes.chroot/usr/local/bin/yt-dlp
+      - name: Allow the Chromium sandbox (Ubuntu runner restricts user namespaces)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Build root filesystem and run the session on a virtual screen
         run: |
           chmod +x auto/config config/hooks/live/*.hook.chroot
@@ -33,24 +33,21 @@ jobs:
             lb bootstrap
             lb chroot
             C=/build/chroot
+            shot(){ xwd -root -display :99 | convert xwd:- -resize 800x -quality 45 jpg:/build/$1.jpg
+                    echo "== shot $1"; base64 -w 900 /build/$1.jpg; echo "== end"; }
             Xvfb :99 -screen 0 1366x768x24 -nolisten tcp &
             sleep 3
             for d in proc sys dev dev/pts tmp/.X11-unix; do mkdir -p $C/$d; mount --bind /$d $C/$d; done
             chroot $C useradd -m -s /bin/bash jean || true
-            echo "== home"; ls -la $C/home/jean $C/home/jean/.config || true
-            echo "== bins"; ls -la $C/usr/local/bin; chroot $C sh -c "command -v vivaldi-stable openbox xdotool zenity xsetroot setxkbmap"
+            chroot $C sh -c "command -v chromium openbox xdotool zenity python3"
             chroot $C su - jean -c "DISPLAY=:99 /usr/local/bin/jean-os-session" >/build/session.log 2>&1 &
-            sleep 45
-            echo "== fallback test (Chromium)"
-            Xvfb :98 -screen 0 1366x768x24 -nolisten tcp & sleep 3
-            chroot $C useradd -m -s /bin/bash test2 || true
-            chroot $C su - test2 -c "DISPLAY=:98 JEANOS_SKIP_VIVALDI=1 /usr/local/bin/jean-os-session" >/build/session2.log 2>&1 &
-            sleep 70
-            echo "== windows2"; chroot $C su - test2 -c "DISPLAY=:98 xdotool search --onlyvisible --name . getwindowname %@" || true
-            echo "== log2"; grep -v portal $C/home/test2/.jean-os-session.log | tail -n 60 || true; chroot $C sh -c "ls -la /usr/bin/chromium; head -c 300 /usr/bin/chromium"
+            sleep 90
             echo "== windows"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
-            echo "== processes"; ps -eo pid,user,args | grep -Ei "openbox|vivaldi|jean-os" | grep -v grep | cut -c1-200 || true
-            echo "== session log"; grep "^\[" $C/home/jean/.jean-os-session.log; tail -n 15 $C/home/jean/.jean-os-session.log /build/session.log || true; echo "== autologin"; cat $C/etc/systemd/system/getty@tty1.service.d/*.conf; ls -la $C/home/jean/.bash_profile; chroot $C sh -c "command -v startx agetty"
-            sleep 60; xwd -root -display :99 | convert xwd:- -resize 800x -quality 45 jpg:/build/screen.jpg
-            echo "== screenshot base64"; base64 -w 900 /build/screen.jpg; echo "== end"
+            echo "== launcher log"; grep "^\[" $C/home/jean/.jean-os-session.log || true
+            shot startpage
+            chroot $C su - jean -c "DISPLAY=:99 chromium --password-store=basic https://example.com" >/dev/null 2>&1 &
+            sleep 25
+            echo "== windows after"; chroot $C su - jean -c "DISPLAY=:99 xdotool search --onlyvisible --name . getwindowname %@" || true
+            shot browser
+            echo "== errors"; grep -iE "error|fatal" $C/home/jean/.jean-os-session.log | grep -viE "dbus|portal|gles|gpu|vaapi" | tail -n 15 || true
           '

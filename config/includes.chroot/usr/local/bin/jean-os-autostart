@@ -1,3 +1,4 @@
 #!/bin/sh
+/usr/local/bin/jean-os-server >/dev/null 2>&1 &
 /usr/bin/lxqt-policykit-agent >/dev/null 2>&1 &
 /usr/local/bin/jean-os-shell &

@@ -2,7 +2,7 @@
 
 Build profile tailored to the ASUS X541U laptop: Intel Core i3-5005U (x86-64), 4 GB RAM and 500 GB HDD.
 
-This is a 64-bit Debian Live USB source project, not a compiled or hardware-tested ISO. It uses Debian 13 (Trixie), XFCE, Vivaldi, zram and a Jean OS start page with ChatGPT, Claude and Gemini as equal primary AI services.
+This is a 64-bit Debian Live USB source project, not a compiled or hardware-tested ISO. It uses Debian 13 (Trixie), Openbox, Chromium, zram and a Jean OS start page with ChatGPT, Claude and Gemini as equal primary AI services.
 
 ## Build
 GitHub Actions workflow: **Build Jean OS ASUS X541U ISO**. Run it from Actions. The expected artifact is `jean-os-asus-x541u-iso`, containing `live-image-amd64.hybrid.iso`.
@@ -14,7 +14,7 @@ Use a USB drive of at least 16 GB (32 GB recommended for persistence). Writing t
 Optional persistence uses an ext4 partition labelled `persistence` with `persistence.conf` containing `/home`. It is not encrypted by default; saved sessions and files may be readable by someone with physical access. Do not store sensitive data on an unencrypted USB.
 
 ## Browser and apps
-The start page links to ChatGPT, Claude, Gemini, Gmail, WhatsApp Web, Microsoft 365, Teams, Google Drive, Calendar, YouTube and Qwant. Each service needs its own login. The AI services remain separate web apps and accounts. Vivaldi supports many extensions, but Chrome-only sites/extensions are not guaranteed.
+The start page links to ChatGPT, Claude, Gemini, Gmail, WhatsApp Web, Microsoft 365, Teams, Google Drive, Calendar, YouTube and Qwant. Each service needs its own login. The AI services remain separate web apps and accounts. Chromium supports Chrome Web Store extensions.
 
 ## 4 GB RAM profile
 XFCE and zram reduce memory pressure. Avoid opening all AI services at once. A SATA SSD upgrade is recommended for faster boot and startup.
@@ -33,8 +33,10 @@ Try the UEFI USB entry. If Secure Boot blocks startup, test with Secure Boot tem
 After boot, tty1 logs in automatically as `jean` (systemd getty override) and
 `~/.bash_profile` runs `startx /usr/local/bin/jean-os-session`. No display manager.
 Logs: `~/.jean-os-x.log` and `~/.jean-os-session.log`. There is no desktop, panel or icons:
-Openbox runs only the Jean OS start page, full screen, in Vivaldi app mode.
-Every web service opens in its own maximized window above the start page;
+Openbox runs only the Jean OS start page, full screen, in a Chromium app window
+(served on this computer only at http://127.0.0.1:7777 by `jean-os-server`).
+Every web service opens in a normal Chromium window (tabs, address bar, Jean OS
+blue theme, Jean OS page on new tabs and on Home) above the start page;
 closing it returns to the start page. If the start page itself is closed,
 it reopens automatically.
 

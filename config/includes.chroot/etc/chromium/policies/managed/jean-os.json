@@ -1,7 +1,19 @@
 {
+  "BrowserThemeColor": "#0b2a6e",
+  "HomepageLocation": "http://127.0.0.1:7777/start.html",
+  "HomepageIsNewTabPage": false,
+  "ShowHomeButton": true,
+  "NewTabPageLocation": "http://127.0.0.1:7777/start.html",
+  "RestoreOnStartup": 5,
+  "DefaultSearchProviderEnabled": true,
+  "DefaultSearchProviderName": "Qwant",
+  "DefaultSearchProviderKeyword": "qwant",
+  "DefaultSearchProviderSearchURL": "https://www.qwant.com/?q={searchTerms}",
   "AutoLaunchProtocolsFromOrigins": [
-    { "protocol": "jeanos", "allowed_origins": ["file://"] }
+    { "protocol": "jeanos", "allowed_origins": ["http://127.0.0.1:7777"] }
   ],
   "DefaultBrowserSettingEnabled": false,
-  "PromptForDownloadLocation": false
+  "PromptForDownloadLocation": false,
+  "MetricsReportingEnabled": false,
+  "TranslateEnabled": false
 }

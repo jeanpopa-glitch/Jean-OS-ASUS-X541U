@@ -56,7 +56,7 @@
   </mouse>
   <applications>
     <application class="*"><maximized>yes</maximized></application>
-    <application title="Jean OS 2.0*"><decor>no</decor><fullscreen>yes</fullscreen><maximized>no</maximized></application>
+    <application title="Jean OS 2.0 — Retail &amp; Proiecte"><decor>no</decor><fullscreen>yes</fullscreen><maximized>no</maximized></application>
     <application title="Wi-Fi"><maximized>no</maximized></application>
     <application class="Zenity"><maximized>no</maximized></application>
   </applications>

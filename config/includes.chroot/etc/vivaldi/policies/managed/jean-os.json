@@ -1,7 +1,0 @@
-{
-  "AutoLaunchProtocolsFromOrigins": [
-    { "protocol": "jeanos", "allowed_origins": ["file://"] }
-  ],
-  "DefaultBrowserSettingEnabled": false,
-  "PromptForDownloadLocation": false
-}
